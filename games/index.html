@@ -1,134 +1,214 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="th">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Time And Time Studio — Indie Game Developer</title>
-  <meta name="description" content="Time And Time Studio is an indie game development studio crafting handcrafted games. / สตูดิโอเกมอินดี้ผู้สร้างสรรค์เกมด้วยความใส่ใจ" />
-  <meta name="keywords" content="indie game studio, Time And Time Studio, Battle Mushroom, indie games, game developer, สตูดิโอเกม" />
-  <meta name="robots" content="index, follow" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Time And Time Studio — Indie Game Developer" />
-  <meta property="og:description" content="Crafting handcrafted, soulful indie games with heart and care." />
-  <meta property="og:image" content="assets/og-cover.png" />
-  <meta property="og:url" content="https://timeandtimestudio.com/" />
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ศูนย์รวมเกม — Time And Time Studio</title>
+  <meta name="description" content="รวมเกมเว็บที่อัพโหลดผ่าน Game Center เล่นได้ทันทีบนเบราว์เซอร์">
+  <style>
+    :root{--cream:#f7f1e3;--cream-dark:#ede6d3;--card:#fdf8ef;--orange:#f4a261;--orange-deep:#e07b39;--ink:#1a1208;--ink-soft:#3d2e1a;--mut:#7a6652;--line:#ddd0b8;--r:6px;--rl:12px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--cream);background-image:radial-gradient(circle,var(--line) 1px,transparent 1px);background-size:28px 28px;color:var(--ink);font:16px/1.65 'Segoe UI','Helvetica Neue',Arial,sans-serif}
+    a{color:inherit;text-decoration:none}
+    header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px;background:var(--cream);border-bottom:1.5px solid var(--line)}
+    .brand strong{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase}
+    .brand span{color:var(--orange)}
+    .brand small{display:block;font-size:.68rem;letter-spacing:.14em;color:var(--mut);font-weight:600}
+    .banner{background:var(--ink);background-image:radial-gradient(circle,rgba(244,162,97,.1) 1px,transparent 1px);background-size:28px 28px;color:var(--cream)}
+    .banner-in{max-width:1100px;margin:0 auto;padding:48px 24px}
+    .eyebrow{margin:0 0 8px;font-size:.72rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--orange)}
+    h1{margin:0;font-size:clamp(2rem,4vw,3rem);line-height:1.15;font-weight:800;letter-spacing:-.02em}
+    .banner p.d{margin:8px 0 0;color:#b9a98f;max-width:560px}
+    main{width:100%;max-width:1100px;margin:0 auto;padding:36px 24px 72px;flex:1}
+    .tools{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:24px}
+    .tools input{flex:1;min-width:200px;max-width:380px;padding:11px 14px;border:1.5px solid var(--line);border-radius:var(--r);background:#fff;color:var(--ink);font:inherit}
+    .tools input:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(244,162,97,.25)}
+    .count{color:var(--mut);font-size:.88rem}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:24px}
+    .card{display:flex;flex-direction:column;background:var(--card);border:1.5px solid var(--line);border-radius:var(--rl);overflow:hidden;transition:transform .22s ease,box-shadow .22s ease}
+    .card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(26,18,8,.12)}
+    .cover{aspect-ratio:16/10;background:var(--orange);display:flex;align-items:center;justify-content:center;color:#fff;font-size:3.4rem;font-weight:800;overflow:hidden;border:0;padding:0;width:100%;cursor:pointer}
+    .cover img{width:100%;height:100%;object-fit:cover;display:block}
+    .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+    .body h2{margin:0;font-size:1.2rem;font-weight:800;word-break:break-word}
+    .meta{margin:0;font-size:.8rem;color:var(--mut)}
+    .desc{margin:4px 0 0;font-size:.92rem;color:var(--ink-soft);white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    .actions{margin-top:auto;padding-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+    .btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;padding:9px 20px;font:inherit;font-size:.76rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);background:transparent;border:2px solid var(--orange);border-radius:var(--r);cursor:pointer;transition:background .22s,color .22s}
+    .btn:hover{background:var(--orange);color:#fff}
+    .btn.primary{background:var(--orange);color:#fff}
+    .btn.primary:hover{background:var(--orange-deep);border-color:var(--orange-deep)}
+    .state{text-align:center;color:var(--mut);padding:56px 0}
+    footer{background:var(--ink);color:var(--mut);padding:24px;font-size:.8rem;text-align:center}
+    footer span{color:var(--orange)}
+    dialog{width:min(760px,94vw);max-height:92vh;border:1.5px solid var(--line);border-radius:var(--rl);background:var(--card);color:var(--ink);padding:0;overflow:auto}
+    dialog::backdrop{background:rgba(26,18,8,.6)}
+    .dlg{padding:24px;display:flex;flex-direction:column;gap:14px}
+    .dlg h2{margin:0;font-size:1.6rem;font-weight:800}
+    .dlg .full{margin:0;white-space:pre-wrap;word-break:break-word}
+    .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+    .shots img{width:100%;aspect-ratio:16/10;object-fit:cover;border:1.5px solid var(--line);border-radius:var(--r);background:var(--cream-dark);cursor:zoom-in}
+    .close{align-self:flex-end}
+    .logo{width:72px;height:72px;object-fit:cover;border-radius:var(--rl);border:1.5px solid var(--line)}
+    .big{display:block;width:100%;max-height:70vh;object-fit:contain;border-radius:var(--r);background:var(--ink)}
+  </style>
 </head>
 <body>
+  <header class="top">
+    <a class="brand" href="./"><strong>Time <span>&amp;</span> Time</strong><small>ศูนย์รวมเกม</small></a>
+    <span style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="home.html">เว็บสตูดิโอ</a><a class="btn" href="https://center.timeandtime.online/">อัพโหลดเกม</a></span>
+  </header>
 
-  <nav class="nav" role="navigation" aria-label="Main navigation">
-    <div class="nav__inner">
-      <a href="index.html" class="nav__logo" aria-label="Time And Time Studio home">
-        Time <span>&</span> Time<br>Studio
-      </a>
-      <ul class="nav__links" role="list">
-        <li><a href="index.html" data-en="Home" data-th="หน้าหลัก">Home</a></li>
-        <li><a href="games.html" data-en="Games" data-th="เกม">Games</a></li>
-        <li>
-          <button class="lang-toggle" aria-label="Switch language">
-            <span class="lang-toggle__label">TH</span>
-          </button>
-        </li>
-      </ul>
-      <button class="nav__burger" aria-label="Open menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
+  <section class="banner">
+    <div class="banner-in">
+      <p class="eyebrow">Game Library</p>
+      <h1>เกมทั้งหมดใน Game Center</h1>
+      <p class="d">เกมเว็บที่ผู้สร้างอัพโหลดเข้ามา เปิดเล่นได้ทันทีบนเบราว์เซอร์ ไม่ต้องติดตั้ง</p>
     </div>
-  </nav>
+  </section>
 
-  <div class="nav__mobile" role="navigation" aria-label="Mobile navigation">
-    <a href="index.html" data-en="Home" data-th="หน้าหลัก">Home</a>
-    <a href="games.html" data-en="Games" data-th="เกม">Games</a>
-    <button class="lang-toggle" aria-label="Switch language">
-      <span class="lang-toggle__label">TH</span>
-    </button>
-  </div>
-
-  <main id="main-content">
-
-    <section class="hero" aria-label="Studio hero">
-      <div class="hero__inner">
-        <div class="hero__text">
-          <p class="hero__eyebrow" data-en="Indie Game Studio" data-th="สตูดิโอเกมอินดี้">Indie Game Studio</p>
-          <h1 class="hero__title">
-            <span data-en="We make<br>games that<br><em>feel alive.</em>" data-th="เราสร้างเกม<br>ที่ทำให้คุณ<br><em>รู้สึกมีชีวิต</em>">We make<br>games that<br><em>feel alive.</em></span>
-          </h1>
-          <p class="hero__desc" data-en="Time And Time Studio is a small, independent game studio dedicated to building handcrafted worlds with warmth, wonder, and a dash of the unexpected." data-th="Time And Time Studio คือสตูดิโอเกมอินดี้ขนาดเล็ก ที่ทุ่มเทสร้างโลกเกมด้วยความอบอุ่น จินตนาการ และความน่าประหลาดใจ">
-            Time And Time Studio is a small, independent game studio dedicated to building handcrafted worlds with warmth, wonder, and a dash of the unexpected.
-          </p>
-          <div class="hero__actions">
-            <a href="games.html" class="btn btn--primary" data-en="View Our Games" data-th="ดูเกมของเรา">View Our Games</a>
-            <a href="#about" class="btn btn--outline" data-en="About Us" data-th="เกี่ยวกับเรา">About Us</a>
-          </div>
-        </div>
-
-        <!-- ── HERO IMAGE — ใส่รูปได้เลย ──────────────
-             แนะนำ: 800×600px, PNG หรือ WebP
-             วางไฟล์ที่: assets/hero-banner.png
-        ─────────────────────────────────────────── -->
-        <img src="assets/hero-banner.png"
-             alt="Time And Time Studio"
-             class="hero__visual"
-             style="object-fit:cover;border-radius:var(--radius-lg);" />
-      </div>
-    </section>
-
-    <section class="about-strip" id="about" aria-labelledby="about-heading">
-      <div class="container">
-        <div class="about-strip__inner">
-          <p class="about-strip__label" data-en="Our Studio" data-th="สตูดิโอของเรา">Our Studio</p>
-          <div>
-            <h2 class="about-strip__heading" id="about-heading" data-en="Small team. Big worlds.<br>Built one frame at a time." data-th="ทีมเล็ก โลกยิ่งใหญ่<br>สร้างทีละเฟรมด้วยใจ">
-              Small team. Big worlds.<br>Built one frame at a time.
-            </h2>
-            <p class="about-strip__text" data-en="We believe great games are born from obsession over details — the way light falls on a leaf, the sound a mushroom makes, the tiny celebration when you discover a secret. At Time And Time Studio, every pixel earns its place." data-th="เราเชื่อว่าเกมที่ยิ่งใหญ่เกิดจากความหลงใหลในรายละเอียด ไม่ว่าจะเป็นแสงที่ตกกระทบบนใบไม้ เสียงของเห็ด หรือความดีใจเล็กๆ เมื่อค้นพบความลับ ที่ Time And Time Studio ทุกพิกเซลมีความหมาย">
-              We believe great games are born from obsession over details — the way light falls on a leaf, the sound a mushroom makes, the tiny celebration when you discover a secret. At Time And Time Studio, every pixel earns its place.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="featured-heading">
-      <div class="container">
-        <div class="featured__header">
-          <div>
-            <p class="section-eyebrow" data-en="What We're Making" data-th="สิ่งที่เรากำลังสร้าง">What We're Making</p>
-            <h2 class="section-title" id="featured-heading" data-en="Featured Games" data-th="เกมแนะนำ">Featured Games</h2>
-          </div>
-          <a href="games.html" class="btn btn--outline" data-en="All Games →" data-th="เกมทั้งหมด →">All Games →</a>
-        </div>
-        <div class="games-grid reveal" id="featured-container" aria-label="Featured games"></div>
-      </div>
-    </section>
-
+  <main>
+    <div class="tools">
+      <input id="q" type="search" placeholder="ค้นหาเกม ชื่อ รายละเอียด หรือผู้สร้าง" aria-label="ค้นหาเกม">
+      <span id="count" class="count"></span>
+    </div>
+    <div id="grid" class="grid"></div>
+    <p id="state" class="state">กำลังโหลดรายการเกม…</p>
   </main>
 
-  <footer class="footer" role="contentinfo">
-    <div class="container">
-      <div class="footer__inner">
-        <div>
-          <p class="footer__brand-name">Time &amp; Time Studio</p>
-          <p class="footer__tagline" data-en="Indie game studio making<br>handcrafted worlds with heart." data-th="สตูดิโอเกมอินดี้<br>ที่สร้างโลกด้วยหัวใจ">
-            Indie game studio making<br>handcrafted worlds with heart.
-          </p>
-        </div>
-        <div>
-          <p class="footer__heading" data-en="Navigate" data-th="เมนู">Navigate</p>
-          <nav class="footer__links" aria-label="Footer navigation">
-            <a href="index.html" data-en="Home" data-th="หน้าหลัก">Home</a>
-            <a href="games.html" data-en="Games" data-th="เกม">Games</a>
-            <a href="game-battle-mushroom.html">Battle Mushroom</a>
-          </nav>
-        </div>
-      </div>
-      <div class="footer__bottom">
-        <p class="footer__copy" data-en="&copy; 2026 <span>Time And Time Studio</span>. All rights reserved." data-th="&copy; 2026 <span>Time And Time Studio</span>. สงวนลิขสิทธิ์">&copy; 2026 <span>Time And Time Studio</span>. All rights reserved.</p>
-        <p class="footer__copy" data-en="Made with care." data-th="สร้างด้วยความใส่ใจ">Made with care.</p>
-      </div>
-    </div>
-  </footer>
+  <footer><p>© 2026 <span>Time And Time Studio</span> · ศูนย์รวมเกม</p></footer>
 
-  <script src="main.js"></script>
+  <dialog id="dlg" aria-label="รายละเอียดเกม"></dialog>
+
+  <script>
+  (function () {
+    'use strict';
+    var grid = document.getElementById('grid');
+    var stateEl = document.getElementById('state');
+    var countEl = document.getElementById('count');
+    var dlg = document.getElementById('dlg');
+    var games = [];
+    var ROOT = '../';
+
+    function el(tag, cls, text) {
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text != null) e.textContent = text;
+      return e;
+    }
+    // รับเฉพาะ path รูปที่ระบบสร้างเอง กันค่าแปลกใน registry.json
+    function shotUrl(p) {
+      return /^shots\/[a-z0-9-]+\/[0-9a-f]{10}\.(png|jpg|webp)$/.test(p) ? ROOT + p : null;
+    }
+    function logoUrl(p) {
+      return /^logos\/[a-z0-9-]+\/[0-9a-f]{10}\.(png|jpg|webp)$/.test(p || '') ? ROOT + p : null;
+    }
+    function gameUrl(slug) { return encodeURIComponent(slug) + '/'; }
+
+    function cover(g, onClick) {
+      var b = el('button', 'cover');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'ดูรายละเอียด ' + g.title);
+      var first = (g.shots || []).map(shotUrl).filter(Boolean)[0] || logoUrl(g.logo);
+      if (first) {
+        var img = el('img');
+        img.src = first;
+        img.alt = g.title;
+        img.loading = 'lazy';
+        b.appendChild(img);
+      } else {
+        b.textContent = (g.title || '?').trim().charAt(0).toUpperCase();
+      }
+      b.onclick = onClick;
+      return b;
+    }
+
+    function card(g) {
+      var c = el('article', 'card');
+      c.appendChild(cover(g, function () { openDetail(g); }));
+      var body = el('div', 'body');
+      body.appendChild(el('h2', '', g.title));
+      body.appendChild(el('p', 'meta', 'โดย ' + g.owner + ' · อัปเดต ' + (g.updated || '-')));
+      if (g.description) body.appendChild(el('p', 'desc', g.description));
+      var act = el('div', 'actions');
+      var play = el('a', 'btn primary', 'เล่นเลย');
+      play.href = gameUrl(g.slug);
+      var more = el('button', 'btn', 'รายละเอียด');
+      more.type = 'button';
+      more.onclick = function () { openDetail(g); };
+      act.appendChild(play);
+      act.appendChild(more);
+      body.appendChild(act);
+      c.appendChild(body);
+      return c;
+    }
+
+    function openDetail(g) {
+      var box = el('div', 'dlg');
+      var close = el('button', 'btn close', 'ปิด');
+      close.type = 'button';
+      close.onclick = function () { dlg.close(); };
+      box.appendChild(close);
+      var lg = logoUrl(g.logo);
+      if (lg) {
+        var li = el('img', 'logo');
+        li.src = lg;
+        li.alt = 'โลโก้ ' + g.title;
+        box.appendChild(li);
+      }
+      box.appendChild(el('h2', '', g.title));
+      box.appendChild(el('p', 'meta', 'โดย ' + g.owner + ' · อัปเดต ' + (g.updated || '-')));
+      box.appendChild(el('p', 'full', g.description || 'ยังไม่มีรายละเอียดเกมนี้'));
+      var urls = (g.shots || []).map(shotUrl).filter(Boolean);
+      if (urls.length) {
+        var wrap = el('div', 'shots');
+        var big = el('img', 'big');
+        big.hidden = true;
+        urls.forEach(function (u, i) {
+          var im = el('img');
+          im.src = u;
+          im.alt = 'สกรีนช็อต ' + (i + 1) + ' ของ ' + g.title;
+          im.loading = 'lazy';
+          im.onclick = function () { big.src = u; big.alt = im.alt; big.hidden = false; };
+          wrap.appendChild(im);
+        });
+        box.appendChild(big);
+        box.appendChild(wrap);
+      }
+      var play = el('a', 'btn primary', 'เล่นเกมนี้');
+      play.href = gameUrl(g.slug);
+      box.appendChild(play);
+      dlg.replaceChildren(box);
+      dlg.showModal();
+    }
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+
+    function render() {
+      var q = document.getElementById('q').value.trim().toLowerCase();
+      var list = games.filter(function (g) {
+        return !q || [g.title, g.description, g.owner, g.slug].join(' ').toLowerCase().indexOf(q) !== -1;
+      });
+      grid.replaceChildren.apply(grid, list.map(card));
+      countEl.textContent = games.length ? 'แสดง ' + list.length + ' จาก ' + games.length + ' เกม' : '';
+      stateEl.hidden = list.length > 0;
+      stateEl.textContent = games.length ? 'ไม่พบเกมที่ค้นหา' : 'ยังไม่มีเกมในระบบ';
+    }
+    document.getElementById('q').addEventListener('input', render);
+
+    fetch(ROOT + 'registry.json', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (data) {
+        games = Object.keys(data || {}).map(function (slug) {
+          var g = data[slug] || {};
+          return { slug: slug, title: g.title || slug, owner: g.owner || '-', updated: g.updated || '', description: g.description || '', logo: g.logo || null, shots: Array.isArray(g.shots) ? g.shots : [] };
+        }).sort(function (a, b) { return (b.updated || '').localeCompare(a.updated || '') || a.title.localeCompare(b.title); });
+        render();
+      })
+      .catch(function () {
+        stateEl.textContent = 'โหลดรายการเกมไม่สำเร็จ ลองรีเฟรชหน้านี้อีกครั้ง';
+      });
+  })();
+  </script>
 </body>
 </html>

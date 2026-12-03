@@ -7,7 +7,7 @@
 
   /* ─── 1. ACTIVE NAV LINK ─────────────────────── */
   function setActiveNav() {
-    var currentPath = window.location.pathname.split('/').pop() || 'index.html';
+    var currentPath = window.location.pathname.split('/').pop() || 'home.html';
     var links = document.querySelectorAll('.nav__links a, .nav__mobile a');
     links.forEach(function (link) {
       var linkPath = link.getAttribute('href').split('/').pop();

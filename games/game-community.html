@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Game — Time And Time Studio</title>
+  <meta name="description" content="Game details — Time And Time Studio." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="game" />
+  <meta property="og:title" content="Game — Time And Time Studio" />
+
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 40px;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--orange); }
+    .back-link svg { width: 14px; height: 14px; }
+
+    .screenshots-section {
+      padding: 64px 0;
+      border-top: 1.5px solid var(--border);
+    }
+
+    .dl-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .dl-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition),
+                  transform var(--transition), border-color var(--transition);
+      text-align: center;
+      line-height: 1.2;
+    }
+    .dl-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .dl-btn--android { background: var(--orange); color: #fff; border-color: var(--orange); }
+    .dl-btn--android:hover { background: var(--orange-deep); border-color: var(--orange-deep); transform: translateY(-2px); }
+    .dl-btn--windows { background: transparent; color: var(--orange); border-color: var(--orange); }
+    .dl-btn--windows:hover { background: var(--orange); color: #fff; transform: translateY(-2px); }
+    .dl-btn__text { display: flex; flex-direction: column; align-items: flex-start; }
+    .dl-btn__sub { font-size: 0.65rem; font-weight: 500; opacity: 0.8; letter-spacing: 0.04em; }
+
+    .dl-btn--link {
+      background: var(--cream-dark);
+      color: var(--ink-soft);
+      border-color: var(--border);
+    }
+    .dl-btn--link:hover {
+      background: var(--ink-soft);
+      color: #fff;
+      border-color: var(--ink-soft);
+      transform: translateY(-2px);
+    }
+    .external-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .platform-badges {
+      display: flex; gap: 8px; flex-wrap: wrap;
+      justify-content: center; margin-bottom: 4px;
+    }
+    .platform-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; background: var(--cream-dark);
+      color: var(--ink-soft); padding: 4px 10px;
+      border-radius: 100px; border: 1px solid var(--border);
+    }
+    .platform-badge svg { width: 13px; height: 13px; }
+
+    .game-content-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 64px;
+      align-items: start;
+      padding: 64px 0;
+    }
+    @media (max-width: 900px) {
+      .game-content-grid { grid-template-columns: 1fr; gap: 40px; padding: 48px 0; }
+      .game-sidebar { position: static !important; }
+    }
+    @media (max-width: 600px) {
+      .game-content-grid { padding: 36px 0; gap: 32px; }
+    }
+
+    .screenshot-item {
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .screenshot-item:hover {
+      transform: scale(1.03);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    }
+
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 24px;
+    }
+    .lightbox-overlay.is-open { display: flex; }
+    .lightbox-overlay img {
+      max-width: 90vw;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: var(--radius);
+    }
+    .lightbox-close,
+    .lightbox-prev,
+    .lightbox-next {
+      position: absolute;
+      background: rgba(255,255,255,0.12);
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    .lightbox-close:hover,
+    .lightbox-prev:hover,
+    .lightbox-next:hover {
+      background: rgba(255,255,255,0.25);
+    }
+    .lightbox-close { top: 20px; right: 20px; }
+    .lightbox-prev { left: 20px; top: 50%; transform: translateY(-50%); }
+    .lightbox-next { right: 20px; top: 50%; transform: translateY(-50%); }
+    .lightbox-close svg, .lightbox-prev svg, .lightbox-next svg {
+      width: 22px; height: 22px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo" aria-label="Time And Time Studio home">
+        Time <span>&</span> Time<br>Studio
+      </a>
+      <ul class="nav__links" role="list">
+        <li><a href="index.html" data-en="Home" data-th="หน้าหลัก">Home</a></li>
+        <li><a href="games.html" data-en="Games" data-th="เกม">Games</a></li>
+        <li>
+          <button class="lang-toggle" aria-label="Switch language">
+            <span class="lang-toggle__label">TH</span>
+          </button>
+        </li>
+      </ul>
+      <button class="nav__burger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="nav__mobile" role="navigation" aria-label="Mobile navigation">
+    <a href="index.html" data-en="Home" data-th="หน้าหลัก">Home</a>
+    <a href="games.html" data-en="Games" data-th="เกม">Games</a>
+    <button class="lang-toggle" aria-label="Switch language">
+      <span class="lang-toggle__label">TH</span>
+    </button>
+  </div>
+
+  <main id="main-content">
+
+    <!-- สถานะ / error -->
+    <div id="gc-status" class="container" style="padding:80px 0;text-align:center;color:var(--ink-muted);" role="status">
+      <span data-en="Loading game…" data-th="กำลังโหลดข้อมูลเกม…">Loading game…</span>
+    </div>
+
+    <div id="gc-page" hidden>
+    <!-- GAME HERO -->
+    <header class="game-hero" role="banner">
+      <img id="gc-banner" src="" alt="" class="game-hero__banner" style="object-fit:cover;" />
+      <div class="game-hero__overlay">
+        <div class="game-hero__content">
+          <img id="gc-hero-logo" src="" alt="" class="game-hero__logo-box" style="object-fit:cover;" hidden />
+          <h1 class="game-hero__title" id="gc-title"></h1>
+          <p class="game-hero__studio" id="gc-by"></p>
+        </div>
+      </div>
+    </header>
+
+    <div style="background:var(--cream);">
+      <div class="container">
+        <div class="game-content-grid">
+
+          <div>
+            <a href="games.html" class="back-link">
+              <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M9 2L4 7L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span data-en="All Games" data-th="เกมทั้งหมด">All Games</span>
+            </a>
+            <section aria-labelledby="game-desc-heading">
+              <h2 class="game-desc-heading" id="game-desc-heading" data-en="About the Game" data-th="เกี่ยวกับเกม">About the Game</h2>
+              <p class="game-desc-text" id="gc-desc" style="white-space:pre-line;"></p>
+            </section>
+          </div>
+
+          <aside class="game-sidebar" aria-label="Game information">
+            <div class="game-sidebar__card">
+              <img id="gc-side-logo" src="" alt="" class="game-sidebar__logo" style="object-fit:cover;" hidden />
+              <p class="game-sidebar__title" id="gc-side-title"></p>
+              <p class="game-sidebar__by" id="gc-side-by"></p>
+
+              <hr class="game-sidebar__divider" />
+              <div role="list">
+                <div class="game-meta-row" role="listitem">
+                  <span class="game-meta-row__label" data-en="Updated" data-th="อัปเดตล่าสุด">Updated</span>
+                  <span class="game-meta-row__value" id="gc-updated">-</span>
+                </div>
+                <div class="game-meta-row" role="listitem">
+                  <span class="game-meta-row__label" data-en="Files" data-th="จำนวนไฟล์">Files</span>
+                  <span class="game-meta-row__value" id="gc-files">-</span>
+                </div>
+                <div class="game-meta-row" role="listitem">
+                  <span class="game-meta-row__label" data-en="Size" data-th="ขนาด">Size</span>
+                  <span class="game-meta-row__value" id="gc-size">-</span>
+                </div>
+              </div>
+              <hr class="game-sidebar__divider" />
+
+              <div class="dl-buttons">
+                <a id="gc-play" href="#" target="_blank" rel="noopener" class="dl-btn dl-btn--android">
+                  <span class="dl-btn__text">
+                    <span class="dl-btn__sub" data-en="Play in browser" data-th="เล่นบนเบราว์เซอร์">Play in browser</span>
+                    <span data-en="Play Now" data-th="เล่นเลย">Play Now</span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </div>
+
+    <section class="screenshots-section" id="gc-shots-section" aria-labelledby="screenshots-heading" hidden>
+      <div class="container">
+        <p class="section-eyebrow" data-en="In-Game" data-th="ในเกม">In-Game</p>
+        <h2 class="section-title" id="screenshots-heading" style="margin-bottom:40px;" data-en="Screenshots" data-th="ภาพหน้าจอ">Screenshots</h2>
+        <div class="screenshots-grid reveal" id="gc-shots"></div>
+      </div>
+    </section>
+
+    <div class="lightbox-overlay" id="lightbox" onclick="if(event.target===this) closeLightbox()">
+      <button class="lightbox-close" aria-label="Close" onclick="closeLightbox()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <button class="lightbox-prev" aria-label="Previous" onclick="changeLightbox(-1)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <img id="lightbox-img" src="" alt="Screenshot preview" />
+      <button class="lightbox-next" aria-label="Next" onclick="changeLightbox(1)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+    </div>
+
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__inner">
+        <div>
+          <p class="footer__brand-name">Time &amp; Time Studio</p>
+          <p class="footer__tagline" data-en="Indie game studio making<br>handcrafted worlds with heart." data-th="สตูดิโอเกมอินดี้<br>ที่สร้างโลกด้วยหัวใจ">Indie game studio making<br>handcrafted worlds with heart.</p>
+        </div>
+        <div>
+          <p class="footer__heading" data-en="Navigate" data-th="เมนู">Navigate</p>
+          <nav class="footer__links" aria-label="Footer navigation">
+            <a href="index.html" data-en="Home" data-th="หน้าหลัก">Home</a>
+            <a href="games.html" data-en="Games" data-th="เกม">Games</a>
+            <a href="game-battle-mushroom.html">Battle Mushroom</a>
+          </nav>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copy" data-en="&copy; 2026 <span>Time And Time Studio</span>. All rights reserved." data-th="&copy; 2026 <span>Time And Time Studio</span>. สงวนลิขสิทธิ์">&copy; 2026 <span>Time And Time Studio</span>. All rights reserved.</p>
+        <p class="footer__copy" data-en="Made with care." data-th="สร้างด้วยความใส่ใจ">Made with care.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    /* หน้ารายละเอียดเกมจาก registry.json — ใช้ ?slug=<ชื่อเกม> */
+    var screenshotImages = [];
+    var currentLightboxIndex = 0;
+    function openLightbox(i) {
+      currentLightboxIndex = i;
+      document.getElementById('lightbox-img').src = screenshotImages[i];
+      document.getElementById('lightbox').classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+    function changeLightbox(d) {
+      if (!screenshotImages.length) return;
+      currentLightboxIndex = (currentLightboxIndex + d + screenshotImages.length) % screenshotImages.length;
+      document.getElementById('lightbox-img').src = screenshotImages[currentLightboxIndex];
+    }
+    document.addEventListener('keydown', function (e) {
+      if (!document.getElementById('lightbox').classList.contains('is-open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') changeLightbox(-1);
+      if (e.key === 'ArrowRight') changeLightbox(1);
+    });
+
+    (function () {
+      var SOURCES = [
+        'https://raw.githubusercontent.com/TimeAndTimeStudio/Game/refs/heads/main/',
+        'https://timeandtimestudio.github.io/Game/',
+        '../'
+      ];
+      var PLAY_PAGES = 'https://timeandtimestudio.github.io/Game/';
+      var status = document.getElementById('gc-status');
+      var lang = function () { return (window.TAT && TAT.getCurrentLang) ? TAT.getCurrentLang() : 'en'; };
+      function $(id) { return document.getElementById(id); }
+
+      function fail(msg, errors) {
+        status.style.color = '#e5484d';
+        status.textContent = '';
+        var b = document.createElement('strong');
+        b.textContent = msg;
+        status.appendChild(b);
+        (errors || []).forEach(function (e) {
+          var d = document.createElement('div');
+          d.textContent = e.url + ' → ' + e.msg;
+          status.appendChild(d);
+        });
+        var a = document.createElement('a');
+        a.href = 'games.html';
+        a.textContent = lang() === 'th' ? '← กลับไปหน้าเกมทั้งหมด' : '← Back to all games';
+        a.style.cssText = 'display:inline-block;margin-top:16px;';
+        status.appendChild(a);
+      }
+
+      function asset(base, p, kind) {
+        var re = new RegExp('^' + kind + '/[a-z0-9-]+/[0-9a-f]{10}\\.(png|jpg|webp)$');
+        return typeof p === 'string' && re.test(p) ? base + p : null;
+      }
+
+      function fmtSize(b) {
+        b = Number(b) || 0;
+        if (b >= 1048576) return (b / 1048576).toFixed(2) + ' MB';
+        if (b >= 1024) return (b / 1024).toFixed(1) + ' KB';
+        return b + ' B';
+      }
+
+      function render(slug, g, base) {
+        var th = lang() === 'th';
+        var title = String(g.title || slug);
+        var owner = String(g.owner || '-');
+        var shots = (Array.isArray(g.shots) ? g.shots : []).map(function (p) { return asset(base, p, 'shots'); }).filter(Boolean);
+        var logo = asset(base, g.logo, 'logos');
+        var banner = shots[0] || logo;
+
+        document.title = title + ' — Time And Time Studio';
+        $('gc-title').textContent = title;
+        $('gc-by').textContent = (th ? 'โดย ' : 'By ') + owner;
+        $('gc-side-title').textContent = title;
+        $('gc-side-by').textContent = (th ? 'โดย ' : 'by ') + owner;
+        $('gc-desc').textContent = g.description || (th ? 'ยังไม่มีรายละเอียด' : 'No description yet.');
+        $('gc-updated').textContent = g.updated || '-';
+        $('gc-files').textContent = g.files != null ? String(g.files) : '-';
+        $('gc-size').textContent = g.bytes != null ? fmtSize(g.bytes) : '-';
+
+        var bn = $('gc-banner');
+        if (banner) { bn.src = banner; bn.alt = title; } else { bn.remove(); }
+        if (logo) {
+          ['gc-hero-logo', 'gc-side-logo'].forEach(function (id) {
+            var im = $(id); im.src = logo; im.alt = title + ' logo'; im.hidden = false;
+          });
+        }
+
+        var play = $('gc-play');
+        play.href = (base === '../' ? '' : PLAY_PAGES + 'games/') + encodeURIComponent(slug) + '/';
+
+        screenshotImages = shots;
+        if (shots.length) {
+          var grid = $('gc-shots');
+          shots.forEach(function (u, i) {
+            var im = document.createElement('img');
+            im.src = u; im.alt = title + ' screenshot ' + (i + 1);
+            im.className = 'screenshot-item'; im.loading = 'lazy';
+            im.style.objectFit = 'cover';
+            im.addEventListener('click', function () { openLightbox(i); });
+            grid.appendChild(im);
+          });
+          $('gc-shots-section').hidden = false;
+        }
+
+        status.remove();
+        $('gc-page').hidden = false;
+      }
+
+      var slug = new URLSearchParams(location.search).get('slug');
+      if (!slug) { fail(lang() === 'th' ? 'ไม่พบ slug ของเกมใน URL' : 'Missing game slug in URL'); return; }
+
+      var errors = [];
+      (function load(i) {
+        if (i >= SOURCES.length) { fail(lang() === 'th' ? 'โหลดข้อมูลเกมจาก registry.json ไม่สำเร็จ' : 'Failed to load game from registry.json', errors); return; }
+        var url = SOURCES[i] + 'registry.json';
+        fetch(url, { cache: 'no-cache' })
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .then(function (data) {
+            if (!data || !Object.prototype.hasOwnProperty.call(data, slug)) {
+              fail((lang() === 'th' ? 'ไม่พบเกม "' : 'Game not found: "') + slug + '"', []);
+              return;
+            }
+            render(slug, data[slug] || {}, SOURCES[i]);
+          })
+          .catch(function (err) {
+            errors.push({ url: url, msg: err && err.message ? err.message : String(err) });
+            load(i + 1);
+          });
+      })(0);
+    })();
+  </script>
+</body>
+</html>

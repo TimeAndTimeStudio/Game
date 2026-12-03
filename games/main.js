@@ -234,9 +234,8 @@
         body.appendChild(d);
       }
       var foot = mk('div', 'game-card__footer');
-      var more = mk('button', 'btn btn--primary', lang === 'th' ? 'ดูรายละเอียด' : 'View Details');
-      more.type = 'button';
-      more.addEventListener('click', function () { openCommunityDetail(g); });
+      var more = mk('a', 'btn btn--primary', lang === 'th' ? 'ดูรายละเอียด' : 'View Details');
+      more.href = 'game-community.html?slug=' + encodeURIComponent(g.slug);
       foot.appendChild(more);
       var a = mk('a', 'btn btn--outline', lang === 'th' ? 'เล่นเลย' : 'Play');
       a.href = playUrl(g.slug);

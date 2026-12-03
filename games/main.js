@@ -325,18 +325,48 @@
     });
   }
 
-  function loadCommunity(i) {
-    if (!document.querySelector('#games-container') || i >= GAME_SOURCES.length) return;
-    fetch(GAME_SOURCES[i] + 'registry.json', { cache: 'no-cache' })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+  // แสดงข้อความ error บนหน้าเว็บ (ใต้การ์ดเกม) เมื่อโหลด registry ไม่สำเร็จ
+  function showCommunityError(errors) {
+    var container = document.querySelector('#games-container');
+    if (!container) return;
+    var old = document.getElementById('community-error');
+    if (old) old.remove();
+    var box = mk('div', 'community-error');
+    box.id = 'community-error';
+    box.setAttribute('role', 'alert');
+    box.style.cssText = 'grid-column:1/-1;padding:16px 18px;border:1px solid #e5484d;border-radius:10px;background:rgba(229,72,77,.08);color:#e5484d;font-size:.9rem;line-height:1.6;';
+    box.appendChild(mk('strong', '', getCurrentLang() === 'th'
+      ? 'โหลดรายการเกมจาก registry.json ไม่สำเร็จ'
+      : 'Failed to load games from registry.json'));
+    errors.forEach(function (e) {
+      box.appendChild(mk('div', '', e.url + ' → ' + e.msg));
+    });
+    container.appendChild(box);
+  }
+
+  function loadCommunity(i, errors) {
+    errors = errors || [];
+    if (!document.querySelector('#games-container')) return;
+    if (i >= GAME_SOURCES.length) { showCommunityError(errors); return; }
+    var url = GAME_SOURCES[i] + 'registry.json';
+    fetch(url, { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (data) {
         communityBase = GAME_SOURCES[i];
         community = normalizeRegistry(data);
-        renderCommunity();
+        try {
+          renderCommunity();
+        } catch (err) {
+          showCommunityError([{ url: url, msg: 'render error: ' + err.message }]);
+          return;
+        }
         var empty = document.getElementById('games-empty');
         if (empty && community.length) empty.style.display = 'none';
       })
-      .catch(function () { loadCommunity(i + 1); });
+      .catch(function (err) {
+        errors.push({ url: url, msg: err && err.message ? err.message : String(err) });
+        loadCommunity(i + 1, errors);
+      });
   }
 
   /* ─── 8. SCROLL REVEAL ───────────────────────── */
@@ -367,7 +397,7 @@
     initMobileNav();
     initScrollReveal();
     initLangToggle();
-    loadCommunity(0);
+    loadCommunity(0, []);
 
     if (document.querySelector('#featured-container')) renderGameCards(GAMES, '#featured-container');
     if (document.querySelector('#games-container'))   { renderGameCards(GAMES, '#games-container'); renderCommunity(); }

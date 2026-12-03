@@ -173,12 +173,12 @@
   ];
 
   /* ─── 7b. GAMES FROM GAME CENTER (repo TimeAndTimeStudio/Game) ─── */
-  // 1) '../' = registry.json ของ repo ที่อยู่ติดกับโฟลเดอร์ games/ (ใช้เมื่อหน้านี้อยู่ใน Game/games/)
-  // 2) GitHub Pages  3) raw.githubusercontent.com (สำรอง)
+  // 1) raw.githubusercontent.com (registry.json หลัก)  2) GitHub Pages (สำรอง)
+  // 3) '../' = registry.json ในโฟลเดอร์ repo ที่อยู่ติดกับ games/ (สำรองสุดท้าย)
   var GAME_SOURCES = [
-    '../',
+    'https://raw.githubusercontent.com/TimeAndTimeStudio/Game/refs/heads/main/',
     'https://timeandtimestudio.github.io/Game/',
-    'https://raw.githubusercontent.com/TimeAndTimeStudio/Game/main/'
+    '../'
   ];
   var PLAY_PAGES = 'https://timeandtimestudio.github.io/Game/';
   var communityBase = GAME_SOURCES[0];

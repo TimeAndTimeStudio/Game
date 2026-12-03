@@ -77,7 +77,8 @@
 
     // Re-render game cards first (they have translatable content)
     if (document.querySelector('#featured-container')) renderGameCards(GAMES, '#featured-container');
-    if (document.querySelector('#games-container'))   { renderGameCards(GAMES, '#games-container'); renderCommunity(); }
+    if (document.querySelector('#games-container'))   renderGameCards(GAMES, '#games-container');
+    renderCommunity();
 
     // Update slider after paint so offsetWidth is accurate
     updateToggleUI(lang);
@@ -206,7 +207,10 @@
 
   // สร้างการ์ดด้วย DOM (textContent) เพราะข้อมูลมาจากผู้ใช้ Game Center
   function renderCommunity() {
-    var container = document.querySelector('#games-container');
+    ['#games-container', '#featured-container'].forEach(renderCommunityInto);
+  }
+  function renderCommunityInto(selector) {
+    var container = document.querySelector(selector);
     if (!container || !community.length) return;
     var lang = getCurrentLang();
     community.forEach(function (g) {
@@ -326,7 +330,7 @@
 
   // แสดงข้อความ error บนหน้าเว็บ (ใต้การ์ดเกม) เมื่อโหลด registry ไม่สำเร็จ
   function showCommunityError(errors) {
-    var container = document.querySelector('#games-container');
+    var container = document.querySelector('#games-container') || document.querySelector('#featured-container');
     if (!container) return;
     var old = document.getElementById('community-error');
     if (old) old.remove();
@@ -345,7 +349,7 @@
 
   function loadCommunity(i, errors) {
     errors = errors || [];
-    if (!document.querySelector('#games-container')) return;
+    if (!document.querySelector('#games-container') && !document.querySelector('#featured-container')) return;
     if (i >= GAME_SOURCES.length) { registryStatus.state = 'error'; showCommunityError(errors); return; }
     var url = GAME_SOURCES[i] + 'registry.json';
     fetch(url, { cache: 'no-cache' })
@@ -400,7 +404,8 @@
     loadCommunity(0, []);
 
     if (document.querySelector('#featured-container')) renderGameCards(GAMES, '#featured-container');
-    if (document.querySelector('#games-container'))   { renderGameCards(GAMES, '#games-container'); renderCommunity(); }
+    if (document.querySelector('#games-container'))   renderGameCards(GAMES, '#games-container');
+    renderCommunity();
   });
 
   window.TAT = { registryStatus: registryStatus, renderGameCards: renderGameCards, GAMES: GAMES, applyLang: applyLang, getCurrentLang: getCurrentLang };

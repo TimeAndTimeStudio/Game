@@ -173,11 +173,14 @@
   ];
 
   /* ─── 7b. GAMES FROM GAME CENTER (repo TimeAndTimeStudio/Game) ─── */
+  // 1) '../' = registry.json ของ repo ที่อยู่ติดกับโฟลเดอร์ games/ (ใช้เมื่อหน้านี้อยู่ใน Game/games/)
+  // 2) GitHub Pages  3) raw.githubusercontent.com (สำรอง)
   var GAME_SOURCES = [
+    '../',
     'https://timeandtimestudio.github.io/Game/',
     'https://raw.githubusercontent.com/TimeAndTimeStudio/Game/main/'
   ];
-  var PLAY_BASE = GAME_SOURCES[0];
+  var PLAY_PAGES = 'https://timeandtimestudio.github.io/Game/';
   var communityBase = GAME_SOURCES[0];
   var community = [];
 
@@ -186,6 +189,12 @@
       ? /^logos\/[a-z0-9-]+\/[0-9a-f]{10}\.(png|jpg|webp)$/
       : /^shots\/[a-z0-9-]+\/[0-9a-f]{10}\.(png|jpg|webp)$/;
     return typeof p === 'string' && re.test(p) ? communityBase + p : null;
+  }
+
+  // เกมอยู่ที่ games/<slug>/ : เปิดแบบสัมพัทธ์ถ้าอ่านจาก repo เดียวกัน ไม่งั้นใช้ GitHub Pages
+  function playUrl(slug) {
+    var s = encodeURIComponent(slug) + '/';
+    return communityBase === '../' ? s : PLAY_PAGES + 'games/' + s;
   }
 
   function mk(tag, cls, text) {
@@ -229,7 +238,7 @@
       more.addEventListener('click', function () { openCommunityDetail(g); });
       foot.appendChild(more);
       var a = mk('a', 'btn btn--outline', lang === 'th' ? 'เล่นเลย' : 'Play');
-      a.href = PLAY_BASE + 'games/' + encodeURIComponent(g.slug) + '/';
+      a.href = playUrl(g.slug);
       a.target = '_blank';
       a.rel = 'noopener';
       foot.appendChild(a);
@@ -286,7 +295,7 @@
     }
 
     var play = mk('a', 'btn btn--primary', lang === 'th' ? 'เล่นเกมนี้' : 'Play now');
-    play.href = PLAY_BASE + 'games/' + encodeURIComponent(g.slug) + '/';
+    play.href = playUrl(g.slug);
     play.target = '_blank';
     play.rel = 'noopener';
     box.appendChild(play);

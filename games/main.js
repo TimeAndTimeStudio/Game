@@ -181,6 +181,7 @@
     '../'
   ];
   var PLAY_PAGES = 'https://timeandtimestudio.github.io/Game/';
+  var registryStatus = { state: 'loading', version: 'facf1ec+diag' };
   var communityBase = GAME_SOURCES[0];
   var community = [];
 
@@ -347,11 +348,12 @@
   function loadCommunity(i, errors) {
     errors = errors || [];
     if (!document.querySelector('#games-container')) return;
-    if (i >= GAME_SOURCES.length) { showCommunityError(errors); return; }
+    if (i >= GAME_SOURCES.length) { registryStatus.state = 'error'; showCommunityError(errors); return; }
     var url = GAME_SOURCES[i] + 'registry.json';
     fetch(url, { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (data) {
+        registryStatus.state = 'ok';
         communityBase = GAME_SOURCES[i];
         community = normalizeRegistry(data);
         try {
@@ -403,5 +405,5 @@
     if (document.querySelector('#games-container'))   { renderGameCards(GAMES, '#games-container'); renderCommunity(); }
   });
 
-  window.TAT = { renderGameCards: renderGameCards, GAMES: GAMES, applyLang: applyLang, getCurrentLang: getCurrentLang };
+  window.TAT = { registryStatus: registryStatus, renderGameCards: renderGameCards, GAMES: GAMES, applyLang: applyLang, getCurrentLang: getCurrentLang };
 })();

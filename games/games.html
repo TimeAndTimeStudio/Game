@@ -156,6 +156,31 @@
     </div>
   </footer>
 
+  <script>
+    // วินิจฉัย: ถ้า main.js ไม่โหลด/เป็นเวอร์ชันเก่า/error ให้แสดงข้อความบนหน้า
+    (function () {
+      var errs = [];
+      window.addEventListener('error', function (e) { errs.push(e.message + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : '')); });
+      function show(msg) {
+        var c = document.getElementById('games-container');
+        if (!c || document.getElementById('page-diag')) return;
+        var d = document.createElement('div');
+        d.id = 'page-diag';
+        d.setAttribute('role', 'alert');
+        d.style.cssText = 'grid-column:1/-1;padding:16px 18px;border:1px solid #e5484d;border-radius:10px;background:rgba(229,72,77,.08);color:#e5484d;font-size:.9rem;line-height:1.6;';
+        d.textContent = msg + (errs.length ? ' | ' + errs.join(' | ') : '');
+        c.parentNode.insertBefore(d, c.nextSibling);
+      }
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          var t = window.TAT;
+          if (!t) show('main.js โหลดไม่ได้หรือมี script error (window.TAT ไม่พบ)');
+          else if (!t.registryStatus) show('main.js เป็นเวอร์ชันเก่า (ยังไม่มีตัวโหลด registry) — ลอง purge cache / รอ deploy');
+          else if (t.registryStatus.state === 'loading') show('registry.json ยังโหลดไม่เสร็จหลัง 6 วินาที');
+        }, 6000);
+      });
+    })();
+  </script>
   <script src="main.js"></script>
   <script>
     // Show empty state if no games

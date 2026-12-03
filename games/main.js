@@ -77,7 +77,7 @@
 
     // Re-render game cards first (they have translatable content)
     if (document.querySelector('#featured-container')) renderGameCards(GAMES, '#featured-container');
-    if (document.querySelector('#games-container'))   renderGameCards(GAMES, '#games-container');
+    if (document.querySelector('#games-container'))   { renderGameCards(GAMES, '#games-container'); renderCommunity(); }
 
     // Update slider after paint so offsetWidth is accurate
     updateToggleUI(lang);
@@ -172,6 +172,100 @@
     // { title: '...', cardImg: 'assets/....png', descEn: '...', descTh: '...', bannerAlt: '...', detailHref: '...' },
   ];
 
+  /* ─── 7b. GAMES FROM GAME CENTER (repo TimeAndTimeStudio/Game) ─── */
+  var GAME_SOURCES = [
+    'https://timeandtimestudio.github.io/Game/',
+    'https://raw.githubusercontent.com/TimeAndTimeStudio/Game/main/'
+  ];
+  var PLAY_BASE = GAME_SOURCES[0];
+  var communityBase = GAME_SOURCES[0];
+  var community = [];
+
+  function assetUrl(p, kind) {
+    var re = kind === 'logo'
+      ? /^logos\/[a-z0-9-]+\/[0-9a-f]{10}\.(png|jpg|webp)$/
+      : /^shots\/[a-z0-9-]+\/[0-9a-f]{10}\.(png|jpg|webp)$/;
+    return typeof p === 'string' && re.test(p) ? communityBase + p : null;
+  }
+
+  function mk(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  // สร้างการ์ดด้วย DOM (textContent) เพราะข้อมูลมาจากผู้ใช้ Game Center
+  function renderCommunity() {
+    var container = document.querySelector('#games-container');
+    if (!container || !community.length) return;
+    var lang = getCurrentLang();
+    community.forEach(function (g) {
+      var card = mk('article', 'game-card');
+      var img = assetUrl(g.shots[0], 'shot') || assetUrl(g.logo, 'logo');
+      if (img) {
+        var im = mk('img', 'game-card__banner');
+        im.src = img;
+        im.alt = g.title;
+        im.loading = 'lazy';
+        im.style.objectFit = 'cover';
+        card.appendChild(im);
+      } else {
+        var ph = mk('div', 'game-card__banner placeholder');
+        ph.appendChild(mk('span', '', (g.title || '?').trim().charAt(0).toUpperCase()));
+        card.appendChild(ph);
+      }
+      var body = mk('div', 'game-card__body');
+      body.appendChild(mk('p', 'game-card__studio', (lang === 'th' ? 'โดย ' : 'By ') + g.owner));
+      body.appendChild(mk('h3', 'game-card__title', g.title));
+      if (g.description) {
+        var d = mk('p', 'game-card__desc', g.description);
+        d.style.whiteSpace = 'pre-line';
+        body.appendChild(d);
+      }
+      var foot = mk('div', 'game-card__footer');
+      var a = mk('a', 'btn btn--primary', lang === 'th' ? 'เล่นเลย' : 'Play');
+      a.href = PLAY_BASE + 'games/' + encodeURIComponent(g.slug) + '/';
+      a.target = '_blank';
+      a.rel = 'noopener';
+      foot.appendChild(a);
+      body.appendChild(foot);
+      card.appendChild(body);
+      container.appendChild(card);
+    });
+  }
+
+  function normalizeRegistry(data) {
+    return Object.keys(data || {}).map(function (slug) {
+      var g = data[slug] || {};
+      return {
+        slug: slug,
+        title: String(g.title || slug),
+        owner: String(g.owner || '-'),
+        updated: String(g.updated || ''),
+        description: String(g.description || ''),
+        logo: g.logo || null,
+        shots: Array.isArray(g.shots) ? g.shots : []
+      };
+    }).sort(function (x, y) {
+      return y.updated.localeCompare(x.updated) || x.title.localeCompare(y.title);
+    });
+  }
+
+  function loadCommunity(i) {
+    if (!document.querySelector('#games-container') || i >= GAME_SOURCES.length) return;
+    fetch(GAME_SOURCES[i] + 'registry.json', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (data) {
+        communityBase = GAME_SOURCES[i];
+        community = normalizeRegistry(data);
+        renderCommunity();
+        var empty = document.getElementById('games-empty');
+        if (empty && community.length) empty.style.display = 'none';
+      })
+      .catch(function () { loadCommunity(i + 1); });
+  }
+
   /* ─── 8. SCROLL REVEAL ───────────────────────── */
   function initScrollReveal() {
     var style = document.createElement('style');
@@ -200,9 +294,10 @@
     initMobileNav();
     initScrollReveal();
     initLangToggle();
+    loadCommunity(0);
 
     if (document.querySelector('#featured-container')) renderGameCards(GAMES, '#featured-container');
-    if (document.querySelector('#games-container'))   renderGameCards(GAMES, '#games-container');
+    if (document.querySelector('#games-container'))   { renderGameCards(GAMES, '#games-container'); renderCommunity(); }
   });
 
   window.TAT = { renderGameCards: renderGameCards, GAMES: GAMES, applyLang: applyLang, getCurrentLang: getCurrentLang };

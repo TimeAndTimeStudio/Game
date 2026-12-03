@@ -192,10 +192,9 @@
     return typeof p === 'string' && re.test(p) ? communityBase + p : null;
   }
 
-  // เกมอยู่ที่ games/<slug>/ : เปิดแบบสัมพัทธ์ถ้าอ่านจาก repo เดียวกัน ไม่งั้นใช้ GitHub Pages
+  // ปุ่มเล่นไปที่ https://center.timeandtime.online/<slug>
   function playUrl(slug) {
-    var s = encodeURIComponent(slug) + '/';
-    return communityBase === '../' ? s : PLAY_PAGES + 'games/' + s;
+    return 'https://center.timeandtime.online/' + encodeURIComponent(slug);
   }
 
   function mk(tag, cls, text) {

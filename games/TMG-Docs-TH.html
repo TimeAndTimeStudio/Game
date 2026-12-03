@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เอกสาร TMG — TME & TSL (ภาษาไทย)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#fff;--fg:#1c1c1e;--mut:#6b6b70;--card:#f4f4f6;--bd:#dcdce0;--ac:#c2410c;--code:#101014;--codefg:#e8e8ee;--mark:#fde68a}
+@media(prefers-color-scheme:dark){:root{--bg:#141416;--fg:#ececf0;--mut:#9a9aa2;--card:#1e1e22;--bd:#34343a;--ac:#fb923c;--code:#0b0b0d;--mark:#854d0e}}
+*{box-sizing:border-box}html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 'Kanit',system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--bd);padding:10px 14px}
+h1{font-size:18px;margin:0 0 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.tab{border:1px solid var(--bd);background:var(--card);color:var(--fg);padding:6px 14px;font:inherit;cursor:pointer;border-radius:8px}
+.tab.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+#q{flex:1;min-width:160px;padding:7px 12px;font:inherit;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg)}
+#info{font-size:13px;color:var(--mut);margin-top:6px}
+main{max-width:860px;margin:0 auto;padding:12px 16px 80px}
+section.sec{display:block}.sec.hide{display:none}
+h2{margin:28px 0 6px;font-size:24px;color:var(--ac);border-bottom:2px solid var(--bd)}
+h3{margin:18px 0 4px;font-size:17px;word-break:break-word}
+.code-block{background:var(--code);color:var(--codefg);padding:12px;border-radius:8px;overflow-x:auto;white-space:pre;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:8px 0}
+code{background:var(--card);padding:1px 5px;border-radius:4px;font:14px ui-monospace,Menlo,Consolas,monospace}
+.tw{overflow-x:auto}table{border-collapse:collapse;margin:8px 0;min-width:60%}th,td{border:1px solid var(--bd);padding:6px 10px;text-align:left;vertical-align:top}th{background:var(--card)}
+mark{background:var(--mark);color:inherit;border-radius:2px}
+.pane{display:none}.pane.on{display:block}
+</style></head><body>
+<header><h1>เอกสาร TMG — TME & TSL</h1>
+<div class="row"><button class="tab on" data-p="tme">TME</button><button class="tab" data-p="tsl">TSL</button>
+<input id="q" type="search" placeholder="ค้นหา (ไทย / อังกฤษ / โค้ด)" autocomplete="off"></div>
+<div id="info"></div></header>
+<main>
+<div class="pane on" id="tme">
+<h2>เริ่มต้นใช้งาน</h2>
+<h3>ติดตั้ง TME และ TSL</h3><p>TMG รวม TME และ TSL เป็นโฟลเดอร์แยกกัน เลือก New Project เพื่อคัดลอกทั้งสองโฟลเดอร์ไปยังรากของโปรเจกต์</p>
+<h3>บิลด์โปรเจกต์</h3>
+<div class="code-block">./TME/tme/bin/tme build</div>
+<h2>การเรนเดอร์</h2>
+<p>TEMF Runtime รองรับทั้ง WebGPU และ WebGL สำหรับการเรนเดอร์ ทำให้ใช้งานได้กว้างขึ้น</p>
+<h3>rect(x, y, width, height, color, rotation?, scale?, alpha?)</h3>
+<p>วาดสี่เหลี่ยมพร้อมการแปลงที่เลือกใส่ได้ (rotation: องศา, scale: ตัวคูณขนาด, alpha: ความโปร่งใส 0-1)</p>
+<div class="code-block">rect(100, 100, 64, 64, "#FF5733")
+rect(200, 200, 50, 50, "#33FF57", 45, 2, 0.5)</div>
+<h3>image(src, x, y, rotation?, scale?, alpha?, cropX?, cropY?, cropEndX?, cropEndY?)</h3>
+<p>โหลดและวาดรูปภาพ (การครอปใช้พิกัดจุดเริ่ม-จุดสิ้นสุด)</p>
+<div class="code-block">image("assets/player.png", 100, 100)
+image("assets/sprite.png", 200, 150, 0, 1.5, 1, 10, 10, 90, 90)</div>
+<h3>getCanvasSize()</h3>
+<p>ดึงขนาดแคนวาสปัจจุบัน (รวม DPR)</p>
+<div class="code-block">function draw():
+  size = getCanvasSize()
+  W = size.width
+  H = size.height
+  rect(0, H-50, W, 50, "brown")</div>
+<h2>การรับอินพุต</h2>
+<p>รองรับอินพุตจากคีย์บอร์ด เมาส์ และทัชสกรีน</p>
+<h3>คีย์บอร์ด</h3>
+<p>ใช้ฟังก์ชัน <code>key(key)</code> เพื่อตรวจว่ากำลังกดปุ่มนั้นอยู่หรือไม่</p>
+<div class="code-block">function update(dt):
+  if key("ArrowLeft"):
+    player.x -= 200 * dt
+  if key("ArrowRight"):
+    player.x += 200 * dt
+  if key(" "):
+    player.jumping = true</div>
+<h3>แผนผังปุ่ม</h3>
+<div class="code-block"># Use short or full names
+key("SPACE")      key(" ")
+key("ENTER")      key("Enter")
+key("ESC")        key("Escape")
+key("CTRL")       key("Control")
+key("SHIFT")      key("Shift")
+key("ALT")        key("Alt")
+key("META")       key("Meta")
+key("FN")         key("Fn")
+key("CAPSLOCK")   key("CapsLock")
+key("NUMLOCK")    key("NumLock")
+key("SCROLLLOCK") key("ScrollLock")
+key("TAB")        key("Tab")
+
+# Arrows
+key("UP")         key("ArrowUp")
+key("DOWN")       key("ArrowDown")
+key("LEFT")       key("ArrowLeft")
+key("RIGHT")      key("ArrowRight")
+
+# Navigation
+key("HOME")       key("Home")
+key("END")        key("End")
+key("PAGEUP")     key("PageUp")
+key("PAGEDOWN")   key("PageDown")
+key("INSERT")     key("Insert")
+key("CLEAR")      key("Clear")
+
+# Others
+key("BACKSPACE")  key("Backspace")
+key("DELETE")     key("Delete")
+key("PAUSE")      key("Pause")
+key("PRINTSCREEN") key("PrintScreen")
+
+# Numpad
+key("NUMPAD0")    key("Numpad0")
+key("NUMPAD1")    key("Numpad1")
+key("NUMPAD2")    key("Numpad2")
+key("NUMPAD3")    key("Numpad3")
+key("NUMPAD4")    key("Numpad4")
+key("NUMPAD5")    key("Numpad5")
+key("NUMPAD6")    key("Numpad6")
+key("NUMPAD7")    key("Numpad7")
+key("NUMPAD8")    key("Numpad8")
+key("NUMPAD9")    key("Numpad9")
+key("NUMPADADD")   key("NumpadAdd")
+key("NUMPADSUB")   key("NumpadSubtract")
+key("NUMPADMUL")   key("NumpadMultiply")
+key("NUMPADDIV")   key("NumpadDivide")
+key("NUMPADDEC")   key("NumpadDecimal")
+key("NUMPADENTER") key("NumpadEnter")
+key("NUMPADEQUAL") key("NumpadEqual")
+key("NUMPADCOMMA") key("NumpadComma")
+key("NUMPADPARENLEFT") key("NumpadParenLeft")
+key("NUMPADPARENRIGHT") key("NumpadParenRight")</div>
+<h3>เมาส์</h3>
+<p>รองรับปุ่มเมาส์ 3 ปุ่ม</p>
+<ul>
+<li>0 = คลิกซ้าย</li>
+<li>1 = คลิกกลาง / ล้อเลื่อน</li>
+<li>2 = คลิกขวา</li>
+</ul>
+<div class="code-block">function draw():
+  print(mouse.x, mouse.y)
+  
+  if mouse.down(0):
+    if mouse.x &gt; 100 and mouse.x &lt; 200:
+      if mouse.y &gt; 100 and mouse.y &lt; 150:
+        startGame()
+  
+  if mouse.down(2):
+    print("Right click detected")</div>
+<h3>ทัชสกรีน</h3>
+<p>รองรับการสัมผัสพร้อมกันสูงสุด 4 จุด (Multi-Touch)</p>
+<ul>
+<li>touch.down(0) — นิ้วที่ 0 กดอยู่</li>
+<li>touch.down(1) — นิ้วที่ 1 กดอยู่</li>
+<li>touch.down(2) — นิ้วที่ 2 กดอยู่</li>
+<li>touch.down(3) — นิ้วที่ 3 กดอยู่</li>
+</ul>
+<div class="code-block">function update(dt):
+  if touch.down(0):
+    player.x = touch.x(0)
+    player.y = touch.y(0)
+  
+  if touch.down(1):
+    fireBullet(touch.x(1), touch.y(1))</div>
+<h2>เสียง</h2>
+<p>ระบบเสียงที่รองรับการเล่นเสียงเอฟเฟกต์ (SFX) และเพลงประกอบ (BGM)</p>
+<h3>audio.play(path, type, loop?)</h3>
+<p>เล่นเสียง (loop ใช้ได้ทั้ง SFX และ BGM)</p>
+<div class="code-block">audio.play("assets/sfx/jump.mp3", "sfx")
+audio.play("assets/sfx/jump.mp3", "sfx", true)
+audio.play("assets/music/bgm.mp3", "bgm", true)</div>
+<h3>audio.stop(typeOrPath)</h3>
+<div class="code-block"># Stop BGM
+audio.stop("bgm")
+audio.stop()
+
+# Stop specific SFX
+audio.stop("assets/sfx/jump.mp3")</div>
+<h3>audio.pause(), audio.resume()</h3>
+<div class="code-block">audio.pause()
+audio.resume()</div>
+<h3>ระดับเสียงและปิดเสียง</h3>
+<div class="code-block">audio.volume = 0.8
+audio.sfxVolume = 0.6
+audio.bgmVolume = 0.7
+
+audio.mutedSfx = true
+audio.mutedBgm = true</div>
+<h2>เกมลูป</h2>
+<p>กำหนดสองฟังก์ชันหลักของเกม</p>
+<h3>setGame({ update: update, draw: draw })</h3>
+<div class="code-block">function update(dt):
+  player.x += player.vx * dt
+  if player.x &gt; 800:
+    player.x = 0
+
+function draw():
+  rect(0, 0, 800, 600, "#87CEEB")
+  rect(player.x, player.y, 50, 50, "#FF5733")
+
+setGame({ update: update, draw: draw })</div>
+<h3>fps(value)</h3>
+<div class="code-block">fps(60)
+fps(30)</div>
+<h2>Fullscreen API</h2>
+<p>จัดการโหมดเต็มจอและระบบ callback เมื่อออกจากโหมดเต็มจอ</p>
+<h3>requestFullscreen()</h3>
+<div class="code-block">if key("f11"):
+  requestFullscreen()</div>
+<h3>exitFullscreen()</h3>
+<div class="code-block">if key("escape"):
+  exitFullscreen()</div>
+<h3>setFullscreenCallback(callback)</h3>
+<div class="code-block">function onFullscreenExit():
+  print("Exited fullscreen!")
+
+setFullscreenCallback(onFullscreenExit)</div>
+<h2>การมองเห็นหน้าต่าง</h2>
+<p>ระบบตรวจสอบว่าผู้เล่นสลับออกจากแท็บระหว่างเล่นหรือไม่</p>
+<h3>hasTabSwitched(reset?)</h3>
+<p>คืนค่า <code>true</code> หากผู้เล่นสลับออกจากแท็บ (หรือย่อหน้าต่าง/สลับแอป) อย่างน้อยหนึ่งครั้งนับตั้งแต่โหลดหน้า ค่าจะคงเป็น <code>true</code> จนกว่าจะรีเซ็ต ส่ง <code>false</code> เพื่อรีเซ็ตแฟล็กกลับเป็น <code>false</code></p>
+<div class="code-block">function draw():
+  if hasTabSwitched():
+    print("Player has switched tabs")
+    hasTabSwitched(false)
+  else:
+    print("No tab switch detected")</div>
+<h2>โหลดล่วงหน้า</h2>
+<p>โหลดทรัพยากร (รูปภาพ, BGM, SFX) ล่วงหน้า พร้อมระบบตรวจสอบสถานะ</p>
+<h3>preload(resources)</h3>
+<p>โหลดทรัพยากรที่ระบุไว้ล่วงหน้า</p>
+<div class="code-block">preload("img/bg.png")
+
+preload([
+  "img/bg.png",
+  "img/character.png",
+  "music/bgm.mp3",
+  "sfx/click.wav"
+])
+
+preload({
+  images: ["img/bg.png", "img/char.png"],
+  audio: ["music/menu.mp3", "sfx/jump.wav"]
+})</div>
+<h3>checkpreload(reset?)</h3>
+<p>ตรวจว่าทรัพยากรทั้งหมดโหลดเสร็จแล้วหรือไม่ (คืนค่า <code>true</code> / <code>false</code>) ส่ง <code>false</code> เพื่อรีเซ็ตสถานะการโหลดล่วงหน้า</p>
+<div class="code-block">preload(["img/bg.png", "music/bgm.mp3"])
+
+while not checkpreload():
+  rect(0, 0, 800, 600, "#000000")
+  print("Loading...")
+
+print("Loading complete!")
+
+# Reset preload state
+checkpreload(false)</div>
+<h3>preloadfailed()</h3>
+<p>ตรวจว่ามีไฟล์โหลดไม่สำเร็จหรือไม่ (คืนค่า <code>true</code> ถ้าล้มเหลว, <code>false</code> ถ้าสำเร็จทั้งหมด)</p>
+<div class="code-block">preload(["img/bg.png", "music/bgm.mp3"])
+
+while not checkpreload():
+  rect(0, 0, 800, 600, "#000000")
+
+if preloadfailed():
+  print("Some files failed to load!")
+  preload(["img/bg.png", "music/bgm.mp3"])
+  while not checkpreload():
+    rect(0, 0, 800, 600, "#000000")
+else:
+  print("All files loaded successfully!")</div>
+<h3>ตัวอย่างเต็ม: หน้าจอโหลด</h3>
+<div class="code-block">function init():
+  preload([
+    "img/bg.png",
+    "img/character.png",
+    "music/bgm.mp3",
+    "sfx/click.wav",
+    "sfx/explosion.wav"
+  ])
+
+function update(dt):
+  if not checkpreload():
+    return
+  
+  if preloadfailed():
+    preload([
+      "img/bg.png",
+      "img/character.png",
+      "music/bgm.mp3",
+      "sfx/click.wav",
+      "sfx/explosion.wav"
+    ])
+    return
+  
+  print("Game Ready!")
+
+function draw():
+  if not checkpreload():
+    rect(0, 0, 800, 600, "#000000")
+    print("Loading...")
+    rect(100, 300, 600, 20, "#333333")
+    rect(100, 300, 600 * progress, 20, "#FF5733")
+  else:
+    rect(0, 0, 800, 600, "#87CEEB")
+    image("img/character.png", 100, 200)</div>
+<h3 id="unload">unload(path)</h3>
+<p>ยกเลิกการโหลดทรัพยากร (รูปภาพ, BGM) ใช้ตอนเปลี่ยนฉากเพื่อประหยัดหน่วยความจำ</p>
+<div class="code-block"># Unload image
+unload("img/bg.png")
+
+# Unload BGM (will stop playing)
+unload("music/bgm.mp3")
+
+# ⚠️ Cannot unload SFX
+unload("sfx/click.wav")  # ❌ Error</div>
+<h3>ตัวอย่าง: เปลี่ยนฉาก</h3>
+<div class="code-block"># Scene 1
+preload(["img/scene1_bg.png", "music/scene1.mp3"])
+
+function update(dt):
+  if not checkpreload():
+    return
+  
+  if key.pressed("space"):
+    # Unload old scene resources
+    unload("img/scene1_bg.png")
+    unload("music/scene1.mp3")
+    
+    # Load new scene
+    preload(["img/scene2_bg.png", "music/scene2.mp3"])
+
+function draw():
+  if not checkpreload():
+    return
+  image("img/scene2_bg.png", 0, 0)</div>
+<h2>ตัวอย่าง TSL</h2>
+<p>ตัวอย่างการใช้ TSL กับ TEMF Runtime — เกมเคลื่อนที่ตัวผู้เล่น</p>
+<div class="code-block"># Variables
+let playerX = 100
+let playerY = 200
+let speed = 200
+let direction = "right"
+
+# Function: Update game state
+function update(dt):
+  # Handle keyboard input
+  if key("ArrowLeft"):
+    playerX -= speed * dt
+    direction = "left"
+  
+  if key("ArrowRight"):
+    playerX += speed * dt
+    direction = "right"
+  
+  if key("ArrowUp"):
+    playerY -= speed * dt
+  
+  if key("ArrowDown"):
+    playerY += speed * dt
+  
+  # Boundary checking
+  if playerX &lt; 0:
+    playerX = 0
+  
+  if playerX &gt; 800:
+    playerX = 800
+  
+  if playerY &lt; 0:
+    playerY = 0
+  
+  if playerY &gt; 600:
+    playerY = 600
+
+# Function: Render game
+function draw():
+  # Clear screen with blue sky
+  rect(0, 0, 800, 600, "#87CEEB")
+  
+  # Draw ground
+  rect(0, 550, 800, 50, "#228B22")
+  
+  # Draw player character
+  if direction == "right":
+    rect(playerX, playerY, 50, 50, "#FF5733")
+  else:
+    rect(playerX, playerY, 50, 50, "#33FF57")
+
+# Register game loop
+setGame({ update: update, draw: draw })
+
+# Set target FPS
+fps(60)</div>
+</div>
+<div class="pane" id="tsl">
+<h2>เริ่มต้นใช้งาน</h2>
+<p>TSL (Time Script Language) เป็นภาษาโปรแกรมขนาดเล็กที่แปลงเป็น JavaScript ใช้การย่อหน้าแทนบล็อก และมีไวยากรณ์ที่เรียบง่าย</p>
+<h3>การติดตั้ง</h3><p>TSL มาพร้อม TMG และจะถูกคัดลอกไปไว้ในโฟลเดอร์ <code>TSL/</code> ข้างโฟลเดอร์ <code>TME/</code> ในทุกโปรเจกต์</p>
+<h3>เริ่มต้นอย่างรวดเร็ว</h3>
+<p>สร้างไฟล์ <code>hello.tsl</code>:</p>
+<div class="code-block"><span class="comment"># Hello World</span><br/>print("Hello, World!")</div>
+<p>คอมไพล์:</p>
+<div class="code-block">node src/cli.js hello.tsl</div>
+<h3>บิลด์เป็น JavaScript</h3>
+<div class="code-block">node src/cli.js build hello.tsl -o hello.js</div>
+<h3>รัน JavaScript ที่สร้างขึ้น</h3>
+<div class="code-block">node hello.js</div>
+<h2>ไวยากรณ์</h2>
+<h3>คอมเมนต์</h3>
+<p>ใช้ <code>#</code> สำหรับคอมเมนต์บรรทัดเดียว:</p>
+<div class="code-block"><span class="comment"># This is a comment</span><br/>set x = 10  <span class="comment"># inline comment</span></div>
+<h3>คีย์เวิร์ด</h3>
+<table>
+<thead>
+<tr><th>คีย์เวิร์ด</th><th>คำอธิบาย</th></tr>
+</thead>
+<tbody>
+<tr><td><code>set</code></td><td>ประกาศตัวแปร (สร้าง <code>let</code> ใน JS)</td></tr>
+<tr><td><code>if</code></td><td>คำสั่งเงื่อนไข</td></tr>
+<tr><td><code>else</code></td><td>สาขาทางเลือก</td></tr>
+<tr><td><code>for</code></td><td>วนลูปผ่านค่าที่วนซ้ำได้</td></tr>
+<tr><td><code>in</code></td><td>ใช้กับ <code>for</code> / ตรวจการเป็นสมาชิก</td></tr>
+<tr><td><code>while</code></td><td>ลูปตามเงื่อนไข</td></tr>
+<tr><td><code>function</code></td><td>ประกาศฟังก์ชัน</td></tr>
+<tr><td><code>public</code></td><td>ฟังก์ชันที่ไฟล์ <code>.tsl</code> อื่นเรียกใช้ได้</td></tr>
+<tr><td><code>return</code></td><td>คืนค่าจากฟังก์ชัน</td></tr>
+<tr><td><code>break</code></td><td>ออกจากลูปก่อนกำหนด</td></tr>
+<tr><td><code>continue</code></td><td>ข้ามไปรอบถัดไป</td></tr>
+<tr><td><code>pass</code></td><td>คำสั่งที่ไม่ทำอะไร</td></tr>
+<tr><td><code>true</code> / <code>false</code></td><td>ค่าบูลีน</td></tr>
+<tr><td><code>null</code></td><td>ค่า null</td></tr>
+<tr><td><code>and</code> / <code>or</code> / <code>not</code></td><td>ตัวดำเนินการตรรกะ</td></tr>
+</tbody>
+</table>
+<h3>โครงสร้างบล็อก</h3>
+<p>TSL ใช้การย่อหน้ากำหนดบล็อกโค้ด และใช้ <code>:</code> ท้ายบรรทัดเพื่อบอกว่าบล็อกถัดไปจะถูกย่อหน้า</p>
+<div class="code-block"><span class="keyword">if</span> x &gt; 10:<br/>    print(x)<br/><span class="keyword">else</span>:<br/>    print("small")</div>
+<h2>กฎการย่อหน้าและบล็อก</h2>
+<h3>หลักการ</h3>
+<p>TSL ใช้การย่อหน้ากำหนดขอบเขตบล็อก แทนวงเล็บปีกกา <code>{ }</code> แบบ JavaScript</p>
+<h3>กฎสำคัญ</h3>
+<ul>
+<li>ใช้ <code>:</code> ท้ายบรรทัดเพื่อบอกว่าบล็อกถัดไปจะถูกย่อหน้า</li>
+<li>ภายในบล็อกให้ย่อหน้าอย่างน้อย 4 เว้นวรรค หรือ 1 แท็บ</li>
+<li>เมื่อบล็อกจบ ให้ถอยย่อหน้ากลับไประดับก่อนหน้า (โทเคน DEDENT)</li>
+<li>TSL lexer สร้างโทเคน INDENT/DEDENT ให้อัตโนมัติ</li>
+</ul>
+<h3>ตัวอย่าง</h3>
+<div class="code-block"><span class="keyword">if</span> x &gt; 10:<br/>    # Indented 4 spaces<br/>    print("big")<br/>    <span class="keyword">if</span> x &gt; 20:<br/>        # Indented 8 spaces (nested)<br/>        print("very big")<br/><span class="keyword">else</span>:<br/>    # DEDENT back to 4 spaces<br/>    print("small")</div>
+<h3>ข้อควรระวัง</h3>
+<ul>
+<li>ห้ามใช้แท็บและเว้นวรรคปนกันในบล็อกเดียวกัน</li>
+<li>ความสม่ำเสมอของการย่อหน้าสำคัญมาก</li>
+<li>ใช้ <code>pass</code> กับบล็อกที่ว่างเปล่า</li>
+</ul>
+<h2>ชนิดข้อมูล</h2>
+<h3>ตัวเลข</h3>
+<div class="code-block">set x = 10<br/>set pi = 3.14</div>
+<h3>สตริง</h3>
+<div class="code-block">set name = "hello"<br/>set greeting = 'world'</div>
+<p>ลำดับ escape: <code>\\n</code>, <code>\\t</code>, <code>\\\\</code>, <code>\\"</code>, <code>\\'</code></p>
+<h3>ความยาวสตริง</h3>
+<div class="code-block">set text = "Hello"<br/>print(text.length)  <span class="comment"># output: 5</span><br/><br/>set empty = ""<br/>print(empty.length)  <span class="comment"># output: 0</span><br/><br/>set space = " "<br/>print(space.length)  <span class="comment"># output: 1</span><br/><br/>set emoji = "👋🎉"<br/>print(emoji.length)  <span class="comment"># output: 2</span></div>
+<h3>บูลีน</h3>
+<div class="code-block">set flag = true<br/>set disabled = false</div>
+<h3>Null</h3>
+<div class="code-block">set value = null</div>
+<h3>อาเรย์</h3>
+<div class="code-block">set numbers = [1, 2, 3]<br/>set mixed = [1, "two", true]</div>
+<h3>ออบเจกต์</h3>
+<div class="code-block">set person = {<br/>    name: "Alice",<br/>    age: 30<br/>}</div>
+<h3>สรุปชนิดข้อมูล</h3>
+<table>
+<thead>
+<tr><th>ชนิด</th><th>ค่าใน TSL</th><th>ผลลัพธ์ JavaScript</th></tr>
+</thead>
+<tbody>
+<tr><td>ตัวเลข</td><td><code>10</code>, <code>3.14</code></td><td><code>10</code>, <code>3.14</code></td></tr>
+<tr><td>สตริง</td><td><code>"hi"</code>, <code>'hi'</code></td><td><code>"hi"</code></td></tr>
+<tr><td>บูลีน</td><td><code>true</code>, <code>false</code></td><td><code>true</code>, <code>false</code></td></tr>
+<tr><td>Null</td><td><code>null</code></td><td><code>null</code></td></tr>
+<tr><td>อาเรย์</td><td><code>[1, 2]</code></td><td><code>[1, 2]</code></td></tr>
+<tr><td>ออบเจกต์</td><td><code>{x: 1}</code></td><td><code>{ x: 1 }</code></td></tr>
+</tbody>
+</table>
+<h2>ตัวดำเนินการ</h2>
+<h3>คณิตศาสตร์</h3>
+<table>
+<thead><tr><th>ตัวดำเนินการ</th><th>คำอธิบาย</th></tr></thead>
+<tbody>
+<tr><td><code>+</code></td><td>การบวก</td></tr>
+<tr><td><code>-</code></td><td>การลบ</td></tr>
+<tr><td><code>*</code></td><td>การคูณ</td></tr>
+<tr><td><code>/</code></td><td>การหาร</td></tr>
+<tr><td><code>%</code></td><td>มอดูโล (เศษที่เหลือ)</td></tr>
+</tbody>
+</table>
+<h3>ตัวอย่าง Modulo</h3>
+<div class="code-block">set remainder = 10 % 3   <span class="comment"># output: 1 (10 divided by 3 leaves remainder 1)</span><br/>print(remainder)<br/><br/>set result1 = 15 % 5   <span class="comment"># output: 0 (15 divided by 5 is exact)</span><br/>set result2 = 7 % 2    <span class="comment"># output: 1 (7 divided by 2 leaves remainder 1)</span><br/>set result3 = 100 % 7  <span class="comment"># output: 2 (100 divided by 7 leaves remainder 2)</span><br/><br/><span class="comment"># Check even/odd numbers</span><br/>set number = 7<br/><span class="keyword">if</span> number % 2 == 0:<br/>    print("even")<br/><span class="keyword">else</span>:<br/>    print("odd")  <span class="comment"># output: odd</span></div>
+<h3>การเปรียบเทียบ</h3>
+<table>
+<thead><tr><th>ตัวดำเนินการ</th><th>คำอธิบาย</th></tr></thead>
+<tbody>
+<tr><td><code>&lt;</code></td><td>น้อยกว่า</td></tr>
+<tr><td><code>&lt;=</code></td><td>น้อยกว่าหรือเท่ากับ</td></tr>
+<tr><td><code>&gt;</code></td><td>มากกว่า</td></tr>
+<tr><td><code>&gt;=</code></td><td>มากกว่าหรือเท่ากับ</td></tr>
+<tr><td><code>==</code></td><td>เท่ากับ (เข้มงวด)</td></tr>
+<tr><td><code>!=</code></td><td>ไม่เท่ากับ</td></tr>
+</tbody>
+</table>
+<h3>หมายเหตุเรื่องความเท่ากัน</h3>
+<p>TSL ใช้ <code>==</code> เป็นการเปรียบเทียบแบบเข้มงวด (ไม่แปลงชนิดข้อมูล) ใน TSL ไม่มีตัวดำเนินการ <code>===</code> เพราะ <code>==</code> ทำงานเหมือน <code>===</code> ของ JavaScript อยู่แล้ว</p>
+<h3>ตรรกะ</h3>
+<table>
+<thead><tr><th>ตัวดำเนินการ</th><th>คำอธิบาย</th></tr></thead>
+<tbody>
+<tr><td><code>and</code></td><td>ตรรกะ AND (และ)</td></tr>
+<tr><td><code>or</code></td><td>ตรรกะ OR (หรือ)</td></tr>
+<tr><td><code>not</code></td><td>ตรรกะ NOT (ไม่) (นำหน้า)</td></tr>
+</tbody>
+</table>
+<h3>การกำหนดค่า</h3>
+<table>
+<thead><tr><th>ตัวดำเนินการ</th><th>คำอธิบาย</th></tr></thead>
+<tbody>
+<tr><td><code>=</code></td><td>การกำหนดค่า (เฉพาะกำหนดค่าใหม่)</td></tr>
+</tbody>
+</table>
+<h3>ข้อจำกัดของตัวดำเนินการ</h3>
+<table>
+<thead><tr><th>ข้อจำกัด</th><th>ตัวอย่างที่ใช้ไม่ได้</th><th>วิธีแก้</th></tr></thead>
+<tbody>
+<tr><td>ไม่รองรับเครื่องหมายลบนำหน้า (เขียนเลขติดลบตรง ๆ ไม่ได้)</td><td><code>set x = -5</code></td><td><code>set x = 0 - 5</code></td></tr>
+<tr><td>ไม่รองรับ <code>-=</code>, <code>+=</code></td><td><code>x += 5</code>, <code>x -= 5</code></td><td><code>x = x + 5</code>, <code>x = x - 5</code></td></tr>
+</tbody>
+</table>
+<h3>ตัวอย่างตรรกะ</h3>
+<div class="code-block">set x = true<br/>set y = false<br/><br/>print(x <span class="keyword">and</span> y) <span class="comment"># output: false</span><br/>print(x <span class="keyword">or</span> y)  <span class="comment"># output: true</span><br/>print(<span class="keyword">not</span> x)   <span class="comment"># output: false</span><br/>print(<span class="keyword">not</span> y)   <span class="comment"># output: true</span><br/><br/><span class="comment"># Combining logical operators</span><br/>set age = 25<br/>set has_id = true<br/><br/><span class="keyword">if</span> age &gt;= 18 <span class="keyword">and</span> has_id:<br/>    print("Allowed")<br/><br/><span class="keyword">if</span> <span class="keyword">not</span> has_id:<br/>    print("No ID")<br/><span class="keyword">else</span>:<br/>    print("Has ID")</div>
+<h3>ลำดับความสำคัญ (สูงไปต่ำ)</h3>
+<ol>
+<li><code>()</code></li>
+<li><code>not</code></li>
+<li><code>*</code>, <code>/</code>, <code>%</code></li>
+<li><code>+</code>, <code>-</code></li>
+<li><code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code></li>
+<li><code>==</code>, <code>!=</code></li>
+<li><code>and</code></li>
+<li><code>or</code></li>
+</ol>
+<h2>ฟังก์ชันคณิตศาสตร์</h2>
+<p>TSL รองรับฟังก์ชันคณิตศาสตร์พื้นฐานที่แมปไปยังออบเจกต์ Math ของ JavaScript</p>
+<h3>ฟังก์ชัน</h3>
+<table>
+<thead><tr><th>ฟังก์ชัน</th><th>คำอธิบาย</th><th>ตัวอย่าง</th><th>ผลลัพธ์</th></tr></thead>
+<tbody>
+<tr><td><code>abs(x)</code></td><td>ค่าสัมบูรณ์</td><td><code>abs(-5)</code></td><td><code>5</code></td></tr>
+<tr><td><code>sqrt(x)</code></td><td>รากที่สอง</td><td><code>sqrt(16)</code></td><td><code>4</code></td></tr>
+<tr><td><code>pow(x, y)</code></td><td>x ยกกำลัง y</td><td><code>pow(2, 3)</code></td><td><code>8</code></td></tr>
+<tr><td><code>floor(x)</code></td><td>ปัดลง</td><td><code>floor(3.7)</code></td><td><code>3</code></td></tr>
+<tr><td><code>ceil(x)</code></td><td>ปัดขึ้น</td><td><code>ceil(3.2)</code></td><td><code>4</code></td></tr>
+<tr><td><code>round(x)</code></td><td>ปัดเป็นจำนวนเต็มที่ใกล้สุด</td><td><code>round(3.5)</code></td><td><code>4</code></td></tr>
+<tr><td><code>min(x, y)</code></td><td>ค่าต่ำสุด</td><td><code>min(3, 7)</code></td><td><code>3</code></td></tr>
+<tr><td><code>max(x, y)</code></td><td>ค่าสูงสุด</td><td><code>max(3, 7)</code></td><td><code>7</code></td></tr>
+<tr><td><code>sin(x)</code></td><td>ไซน์ (เรเดียน)</td><td><code>sin(0)</code></td><td><code>0</code></td></tr>
+<tr><td><code>cos(x)</code></td><td>โคไซน์ (เรเดียน)</td><td><code>cos(0)</code></td><td><code>1</code></td></tr>
+<tr><td><code>tan(x)</code></td><td>แทนเจนต์ (เรเดียน)</td><td><code>tan(0)</code></td><td><code>0</code></td></tr>
+<tr><td><code>log(x)</code></td><td>ลอการิทึมธรรมชาติ</td><td><code>log(1)</code></td><td><code>0</code></td></tr>
+<tr><td><code>exp(x)</code></td><td>e ยกกำลัง x</td><td><code>exp(0)</code></td><td><code>1</code></td></tr>
+<tr><td><code>random()</code></td><td>สุ่มเลข (0-1)</td><td><code>random()</code></td><td><code>0.xxxx</code></td></tr>
+</tbody>
+</table>
+<h3>ค่าคงที่</h3>
+<table>
+<thead><tr><th>ค่าคงที่</th><th>คำอธิบาย</th><th>ค่า</th></tr></thead>
+<tbody>
+<tr><td><code>PI</code></td><td>π (ไพ)</td><td><code>3.141592653589793</code></td></tr>
+</tbody>
+</table>
+<h3>ตัวอย่าง</h3>
+<div class="code-block"><span class="comment"># abs() - Absolute value</span><br/>set a = abs(-10)   <span class="comment"># output: 10</span><br/>set b = abs(5)     <span class="comment"># output: 5</span><br/><br/><span class="comment"># sqrt() - Square root</span><br/>set c = sqrt(16)   <span class="comment"># output: 4</span><br/>set d = sqrt(2)    <span class="comment"># output: 1.4142135623730951</span><br/><br/><span class="comment"># pow() - Power</span><br/>set e = pow(2, 3)     <span class="comment"># output: 8 (2³)</span><br/>set f = pow(9, 0.5)   <span class="comment"># output: 3 (sqrt of 9)</span><br/><br/><span class="comment"># floor() - Round down</span><br/>set g = floor(3.9)   <span class="comment"># output: 3</span><br/>set h = floor(-2.1)  <span class="comment"># output: -3</span><br/><br/><span class="comment"># ceil() - Round up</span><br/>set i = ceil(3.1)   <span class="comment"># output: 4</span><br/>set j = ceil(3.9)   <span class="comment"># output: 4</span><br/><br/><span class="comment"># round() - Round to nearest</span><br/>set k = round(3.4)  <span class="comment"># output: 3</span><br/>set l = round(3.5)  <span class="comment"># output: 4</span><br/>set m = round(3.6)  <span class="comment"># output: 4</span><br/><br/><span class="comment"># min() - Minimum value</span><br/>set n = min(3, 7)   <span class="comment"># output: 3</span><br/>set o = min(-1, 1)  <span class="comment"># output: -1</span><br/><br/><span class="comment"># max() - Maximum value</span><br/>set p = max(3, 7)   <span class="comment"># output: 7</span><br/>set q = max(-1, 1)  <span class="comment"># output: 1</span><br/><br/><span class="comment"># sin(), cos(), tan() - Trigonometric</span><br/>set angle = 0<br/>print(sin(angle))   <span class="comment"># output: 0</span><br/>print(cos(angle))   <span class="comment"># output: 1</span><br/>print(tan(angle))   <span class="comment"># output: 0</span><br/><br/><span class="comment"># log() - Natural logarithm</span><br/>set r = log(1)      <span class="comment"># output: 0</span><br/>set s = log(2.718281828)  <span class="comment"># output: ~1</span><br/><br/><span class="comment"># exp() - e to the power</span><br/>set t = exp(0)      <span class="comment"># output: 1</span><br/>set u = exp(1)      <span class="comment"># output: 2.718281828459045</span><br/><br/><span class="comment"># random() - Random number 0-1</span><br/>set v = random()    <span class="comment"># output: 0.xxxx (random)</span><br/><br/><span class="comment"># PI - Pi constant</span><br/>set radius = 5<br/>set area = PI * pow(radius, 2)<br/>print(area)  <span class="comment"># output: 78.53981633974483</span></div>
+<h2>ตัวแปร</h2>
+<p>ใช้ <code>set</code> ประกาศตัวแปร (สร้าง <code>let</code> ใน JavaScript) และใช้ <code>=</code> เฉพาะการกำหนดค่าใหม่ให้ตัวแปรที่ประกาศไว้แล้วเท่านั้น</p>
+<div class="code-block">set x = 10      <span class="comment"># generates: let x = 10;</span><br/>x = 20          <span class="comment"># generates: x = 20;</span><br/>set y = x       <span class="comment"># generates: let y = x;</span></div>
+<h3>ตัวระบุ (ชื่อ)</h3>
+<ul>
+<li>ต้องขึ้นต้นด้วยตัวอักษรหรือ <code>_</code></li>
+<li>ตามด้วยตัวอักษร ตัวเลข หรือ <code>_</code></li>
+<li>แยกตัวพิมพ์เล็ก-ใหญ่</li>
+<li>ห้ามซ้ำกับคีย์เวิร์ด</li>
+</ul>
+<h3>ตัวอย่าง</h3>
+<div class="code-block"><span class="comment"># ✅ Correct</span><br/>set name = "Alice"<br/>set age = 25<br/>name = "Bob"        <span class="comment"># reassign</span><br/><br/><span class="comment"># ❌ Error: not declared</span><br/>unknown = 10        <span class="comment"># Error: Variable 'unknown' is not declared</span></div>
+<h2>การควบคุมการทำงาน</h2>
+<h3>If / Else</h3>
+<div class="code-block">set x = 15<br/><span class="keyword">if</span> x &gt; 10:<br/>    print("big")<br/><span class="keyword">else</span>:<br/>    print("small")</div>
+<h3>While</h3>
+<div class="code-block">set counter = 3<br/><span class="keyword">while</span> counter &gt; 0:<br/>    print(counter)<br/>    counter = counter - 1</div>
+<h3>For</h3>
+<div class="code-block"><span class="keyword">for</span> i <span class="keyword">in</span> range(5):<br/>    print(i)</div>
+<h3>Break / Continue</h3>
+<div class="code-block"><span class="keyword">for</span> i <span class="keyword">in</span> range(10):<br/>    <span class="keyword">if</span> i == 3:<br/>        <span class="keyword">continue</span><br/>    <span class="keyword">if</span> i == 7:<br/>        <span class="keyword">break</span><br/>    print(i)</div>
+<h2>ฟังก์ชัน</h2>
+<h3>การประกาศ</h3>
+<div class="code-block"><span class="keyword">function</span> greet(name):<br/>    print("Hello, " + name)</div>
+<h3>Return</h3>
+<div class="code-block"><span class="keyword">function</span> add(a, b):<br/>    <span class="keyword">return</span> a + b</div>
+<h3>การเรียกใช้</h3>
+<div class="code-block">set result =  add(3, 5)</div>
+<h3>ฟังก์ชัน Public</h3>
+<p>ใส่ <code>public</code> หน้า <code>function</code> เพื่อให้ไฟล์ <code>.tsl</code> อื่นเรียกใช้ได้</p>
+<div class="code-block"><span class="keyword">public function</span> greet(name):<br/>    print("Hello, " + name)<br/><br/><span class="keyword">public function</span> calculate(a, b, op):<br/>    <span class="keyword">if</span> op == "add":<br/>        <span class="keyword">return</span> a + b<br/>    <span class="keyword">if</span> op == "sub":<br/>        <span class="keyword">return</span> a - b<br/>    <span class="keyword">if</span> op == "mul":<br/>        <span class="keyword">return</span> a * b<br/>    <span class="keyword">if</span> op == "div":<br/>        <span class="keyword">if</span> b != 0:<br/>            <span class="keyword">return</span> a / b<br/>        <span class="keyword">return</span> null<br/>    <span class="keyword">return</span> null<br/><br/>print(calculate(10, 5, "add")) <span class="comment"># output: 15</span><br/>print(calculate(10, 5, "mul")) <span class="comment"># output: 50</span></div>
+<h3>ฟังก์ชัน Public กับอาเรย์</h3>
+<div class="code-block"><span class="keyword">public function</span> sumArray(arr):<br/>    total = 0<br/>    <span class="keyword">for</span> item <span class="keyword">in</span> arr:<br/>        total = total + item<br/>    <span class="keyword">return</span> total<br/><br/>print(sumArray([1, 2, 3, 4, 5])) <span class="comment"># output: 15</span></div>
+<h3>ฟังก์ชัน Public กับอาเรย์ซ้อน</h3>
+<div class="code-block"><span class="keyword">public function</span> flatten(matrix):<br/>    result = []<br/>    <span class="keyword">for</span> row <span class="keyword">in</span> matrix:<br/>        <span class="keyword">for</span> item <span class="keyword">in</span> row:<br/>            result.append(item)<br/>    <span class="keyword">return</span> result<br/><br/>set matrix =  [[1, 2], [3, 4], [5, 6]]<br/>print(flatten(matrix)) <span class="comment"># output: [1, 2, 3, 4, 5, 6]</span></div>
+<div class="note">
+                Functions with <code>public</code> are accessible by other .tsl files.
+              </div>
+<h2>อาเรย์</h2>
+<h3>การประกาศ</h3>
+<div class="code-block">set fruits =  ["apple", "banana", "cherry"]</div>
+<h3>หลายบรรทัด (รองรับย่อหน้า)</h3>
+<p>ใช้จุลภาคหรือขึ้นบรรทัดใหม่คั่นสมาชิก:</p>
+<div class="code-block">set fruits = [<br/>    "apple",<br/>    "banana",<br/>    "cherry"<br/>]</div>
+<h3>หลายบรรทัดไม่ใช้จุลภาค (คั่นด้วยขึ้นบรรทัดใหม่)</h3>
+<div class="code-block">set assets = [<br/>    "music/lobby.mp3",<br/>    "menu/button.png",<br/>    "menu/text.png",<br/>    "player-idle/1.png",<br/>    "player-idle/3.png"<br/>]</div>
+<h3>หลายบรรทัดพร้อมจุลภาคท้าย</h3>
+<div class="code-block">set numbers = [<br/>    1,<br/>    2,<br/>    3,<br/>]</div>
+<h3>อาเรย์ซ้อนหลายบรรทัด</h3>
+<div class="code-block">set matrix = [<br/>    [1, 2, 3],<br/>    [4, 5, 6],<br/>    [7, 8, 9]<br/>]</div>
+<h3>การเข้าถึง</h3>
+<div class="code-block">set first =  fruits[0]<br/>print(first)</div>
+<h3>เมธอด</h3>
+<div class="code-block">fruits.append("date")  <span class="comment"># converts to fruits.push("date") in JS</span><br/>set length =  fruits.length</div>
+<h2>อาเรย์ซ้อน (อาเรย์ในอาเรย์)</h2>
+<p>TSL รองรับอาเรย์ซ้อนได้ไม่จำกัดระดับ เข้าถึงข้อมูลได้ด้วยดัชนีหลายชั้น</p>
+<h3>อาเรย์ 2 มิติ (เมทริกซ์)</h3>
+<div class="code-block">set matrix =  [[1, 2, 3], [4, 5, 6], [7, 8, 9]]<br/><br/>print(matrix[0])   <span class="comment"># output: [1, 2, 3]</span><br/>print(matrix[0][0]) <span class="comment"># output: 1</span><br/>print(matrix[1][2]) <span class="comment"># output: 6</span><br/>print(matrix[2][0]) <span class="comment"># output: 7</span></div>
+<h3>อาเรย์ 3 มิติ</h3>
+<div class="code-block">set cube =  [[[1, 2], [3, 4]], [[5, 6], [7, 8]]]<br/><br/>print(cube[0][0][0]) <span class="comment"># output: 1</span><br/>print(cube[0][1][1]) <span class="comment"># output: 4</span><br/>print(cube[1][0][0]) <span class="comment"># output: 5</span><br/>print(cube[1][1][1]) <span class="comment"># output: 8</span></div>
+<h3>อาเรย์ซ้อนแบบผสม</h3>
+<div class="code-block">set data =  [[1, "hello"], [true, null], [3.14, [10, 20]]]<br/><br/>print(data[0][1])   <span class="comment"># output: "hello"</span><br/>print(data[1][0])   <span class="comment"># output: true</span><br/>print(data[2][1][0]) <span class="comment"># output: 10</span><br/>print(data[2][1][1]) <span class="comment"># output: 20</span></div>
+<h3>วนลูปอาเรย์ซ้อน</h3>
+<div class="code-block">set scores =  [[90, 85, 92], [78, 88, 95], [82, 91, 87]]<br/><br/><span class="keyword">for</span> student <span class="keyword">in</span> scores:<br/>    total = 0<br/>    <span class="keyword">for</span> score <span class="keyword">in</span> student:<br/>        total = total + score<br/>    print("Average: " + (total / student.length))</div>
+<h3>อาเรย์ซ้อนกับออบเจกต์</h3>
+<div class="code-block">set classroom =  [<br/>    [{name: "A", grade: 90}, {name: "B", grade: 85}],<br/>    [{name: "C", grade: 92}, {name: "D", grade: 78}]<br/>]<br/><br/><span class="keyword">for</span> group <span class="keyword">in</span> classroom:<br/>    <span class="keyword">for</span> student <span class="keyword">in</span> group:<br/>        print(student.name + ": " + student.grade)</div>
+<h3>อาเรย์ของอาเรย์ที่ความยาวต่างกัน</h3>
+<div class="code-block">set ragged =  [[1], [2, 3], [4, 5, 6], [7, 8, 9, 10]]<br/><br/><span class="keyword">for</span> i <span class="keyword">in</span> range(ragged.length):<br/>    row = ragged[i]<br/>    print("Row " + i + " has " + row.length + " elements")<br/>    <span class="keyword">for</span> j <span class="keyword">in</span> range(row.length):<br/>        print("  [" + j + "] = " + row[j])</div>
+<h3>สร้างอาเรย์ซ้อน</h3>
+<div class="code-block">set result =  []<br/><span class="keyword">for</span> i <span class="keyword">in</span> range(3):<br/>    row = []<br/>    <span class="keyword">for</span> j <span class="keyword">in</span> range(3):<br/>        row.append(i * 3 + j)<br/>    result.append(row)<br/><br/>print(result) <span class="comment"># [[0, 1, 2], [3, 4, 5], [6, 7, 8]]</span></div>
+<div class="note">
+<strong>Tip:</strong> Nested arrays can be accessed at multiple levels, e.g., <code>arr[0][1][2]</code>. Each index reduces the nesting level until you get the final value.
+              </div>
+<h2>ออบเจกต์</h2>
+<h3>การประกาศ</h3>
+<div class="code-block">set person = {<br/>    name: "Alice",<br/>    age: 30,<br/>    city: "Bangkok"<br/>}</div>
+<h3>หลายบรรทัด (รองรับย่อหน้า)</h3>
+<div class="code-block">set config = {<br/>    "host": "localhost",<br/>    "port": 8080,<br/>    "debug": true<br/>}</div>
+<h3>หลายบรรทัดพร้อมจุลภาคท้าย</h3>
+<div class="code-block">set person = {<br/>    name: "Alice",<br/>    age: 30,<br/>}</div>
+<h3>ออบเจกต์ซ้อน (หลายบรรทัด)</h3>
+<div class="code-block">set company = {<br/>    name: "TSL Studio",<br/>    address: {<br/>        city: "Bangkok",<br/>        country: "Thailand"<br/>    }<br/>}</div>
+<h3>อาเรย์ในออบเจกต์</h3>
+<p>เก็บอาเรย์เป็นค่าของคุณสมบัติในออบเจกต์ แล้วเข้าถึงด้วย dot notation ตามด้วยดัชนี:</p>
+<div class="code-block">set team = {<br/>    name: "TSL",<br/>    members: ["Alice", "Bob", "Charlie"]<br/>}<br/><br/>print(team.name)            <span class="comment"># output: "TSL"</span><br/>print(team.members[0])      <span class="comment"># output: "Alice"</span><br/>print(team.members.length)  <span class="comment"># output: 3</span><br/><br/><span class="keyword">for</span> member <span class="keyword">in</span> team.members:<br/>    print(member)</div>
+<h3>อาเรย์ของออบเจกต์ในออบเจกต์</h3>
+<div class="code-block">set store = {<br/>    name: "Shop",<br/>    products: [<br/>        {name: "Laptop", price: 25000},<br/>        {name: "Phone", price: 15000}<br/>    ]<br/>}<br/><br/>print(store.products[0].name)   <span class="comment"># output: "Laptop"</span><br/>print(store.products[1].price)  <span class="comment"># output: 15000</span><br/><br/><span class="keyword">for</span> product <span class="keyword">in</span> store.products:<br/>    print(product.name + ": " + product.price)</div>
+<h3>การเข้าถึง</h3>
+<div class="code-block">print(person.name)<br/>print(person["age"])</div>
+<h3>เมธอด</h3>
+<div class="code-block">set keys =  person.keys()<br/>set values =  person.values()</div>
+<h2>การเข้าถึงสมาชิก</h2>
+<h3>Dot Notation</h3>
+<div class="code-block">set person = {name: "Bob", age: 25}<br/>print(person.name)</div>
+<h3>Bracket Notation</h3>
+<div class="code-block">set person = {name: "Bob", age: 25}<br/>print(person["name"])</div>
+<h3>การเข้าถึงแบบซ้อน</h3>
+<div class="code-block">set company =  {<br/>    name: "TSL Studio",<br/>    address: {<br/>        city: "Bangkok",<br/>        country: "Thailand"<br/>    }<br/>}<br/><br/>print(company.address.city)    <span class="comment"># output: "Bangkok"</span><br/>print(company["address"]["country"]) <span class="comment"># output: "Thailand"</span></div>
+<h2>CLI</h2>
+<h3>รันไฟล์ TSL</h3>
+<div class="code-block">node src/cli.js hello.tsl</div>
+<h3>บิลด์เป็น JavaScript</h3>
+<div class="code-block">node src/cli.js build hello.tsl -o hello.js</div>
+<h3>ตรวจสอบไวยากรณ์</h3>
+<div class="code-block">node src/cli.js check hello.tsl</div>
+<h2>ระบบข้อผิดพลาด</h2>
+<p>ข้อผิดพลาดแบ่งตามขั้นตอนของไปป์ไลน์:</p>
+<table>
+<thead>
+<tr><th>ประเภท</th><th>คลาส</th><th>คำอธิบาย</th></tr>
+</thead>
+<tbody>
+<tr><td>ข้อผิดพลาด Lexer</td><td><code>LexerError</code></td><td>อักขระไม่ถูกต้อง หรือสตริงที่ไม่ได้ปิด</td></tr>
+<tr><td>ข้อผิดพลาด Parser</td><td><code>ParserError</code></td><td>โทเคนที่ไม่คาดคิด หรือไวยากรณ์ขาดหาย</td></tr>
+<tr><td>ข้อผิดพลาดเชิงความหมาย</td><td><code>ValidationError</code></td><td><code>return</code> นอกฟังก์ชัน, <code>break</code> / <code>continue</code> นอกลูป</td></tr>
+<tr><td>ข้อผิดพลาด Generator</td><td><code>GeneratorError</code></td><td>ไม่รู้จักชนิดของโหนด AST</td></tr>
+</tbody>
+</table>
+<div class="note">
+                Every compiler error includes: filename, line, column, and message.
+              </div>
+</div>
+</main>
+<script>
+(function(){
+var panes=document.querySelectorAll('.pane'),tabs=document.querySelectorAll('.tab'),q=document.getElementById('q'),info=document.getElementById('info');
+// split each pane into sections starting at each h2/h3; wrap tables for scroll
+panes.forEach(function(p){
+  p.querySelectorAll('table').forEach(function(t){var w=document.createElement('div');w.className='tw';t.parentNode.insertBefore(w,t);w.appendChild(t)});
+  var kids=Array.prototype.slice.call(p.childNodes),cur=null;p.innerHTML='';
+  kids.forEach(function(n){
+    if(n.nodeType===1&&/^H[23]$/.test(n.tagName)||!cur){cur=document.createElement('section');cur.className='sec';p.appendChild(cur)}
+    cur.appendChild(n)});
+  p.querySelectorAll('.sec').forEach(function(s){s.dataset.t=s.textContent.toLowerCase();s.dataset.h=s.innerHTML});
+});
+function active(){return document.querySelector('.pane.on')}
+function clearMarks(s){s.innerHTML=s.dataset.h}
+function esc(x){return x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+function run(){
+  var v=q.value.trim().toLowerCase(),p=active(),n=0,all=p.querySelectorAll('.sec');
+  all.forEach(function(s){
+    clearMarks(s);
+    if(!v){s.classList.remove('hide');return}
+    if(s.dataset.t.indexOf(v)<0){s.classList.add('hide');return}
+    s.classList.remove('hide');n++;
+    var re=new RegExp(esc(v.replace(/[&<>]/g,'')),'gi'),w=document.createTreeWalker(s,NodeFilter.SHOW_TEXT),a=[],x;
+    while(x=w.nextNode())a.push(x);
+    a.forEach(function(t){if(!re.test(t.nodeValue))return;re.lastIndex=0;
+      var f=document.createDocumentFragment(),str=t.nodeValue,i=0,m;
+      while((m=re.exec(str))){f.appendChild(document.createTextNode(str.slice(i,m.index)));var k=document.createElement('mark');k.textContent=m[0];f.appendChild(k);i=m.index+m[0].length;if(!m[0].length)re.lastIndex++}
+      f.appendChild(document.createTextNode(str.slice(i)));t.parentNode.replaceChild(f,t)});
+  });
+  info.textContent=v?('พบ '+n+' หัวข้อ'):'';
+  if(v){var m=p.querySelector('mark');if(m)m.scrollIntoView({block:'center'})}
+}
+tabs.forEach(function(b){b.onclick=function(){tabs.forEach(function(x){x.classList.toggle('on',x===b)});panes.forEach(function(p){p.classList.toggle('on',p.id===b.dataset.p)});run();window.scrollTo(0,0)}});
+q.addEventListener('input',run);
+})();
+</script></body></html>

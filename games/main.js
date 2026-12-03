@@ -7,7 +7,7 @@
 
   /* ─── 1. ACTIVE NAV LINK ─────────────────────── */
   function setActiveNav() {
-    var currentPath = window.location.pathname.split('/').pop() || 'home.html';
+    var currentPath = window.location.pathname.split('/').pop() || 'index.html';
     var links = document.querySelectorAll('.nav__links a, .nav__mobile a');
     links.forEach(function (link) {
       var linkPath = link.getAttribute('href').split('/').pop();
@@ -224,7 +224,11 @@
         body.appendChild(d);
       }
       var foot = mk('div', 'game-card__footer');
-      var a = mk('a', 'btn btn--primary', lang === 'th' ? 'เล่นเลย' : 'Play');
+      var more = mk('button', 'btn btn--primary', lang === 'th' ? 'ดูรายละเอียด' : 'View Details');
+      more.type = 'button';
+      more.addEventListener('click', function () { openCommunityDetail(g); });
+      foot.appendChild(more);
+      var a = mk('a', 'btn btn--outline', lang === 'th' ? 'เล่นเลย' : 'Play');
       a.href = PLAY_BASE + 'games/' + encodeURIComponent(g.slug) + '/';
       a.target = '_blank';
       a.rel = 'noopener';
@@ -234,6 +238,66 @@
       container.appendChild(card);
     });
   }
+
+  // หน้าต่างรายละเอียด: โลโก้ ชื่อ รายละเอียด สกรีนช็อต (ดึงรูปจาก repo Game) และปุ่มเล่น
+  function openCommunityDetail(g) {
+    var dlg = document.getElementById('game-dialog');
+    if (!dlg) return;
+    var lang = getCurrentLang();
+    var box = mk('div', 'game-dialog__body');
+    var close = mk('button', 'btn btn--outline game-dialog__close', lang === 'th' ? 'ปิด' : 'Close');
+    close.type = 'button';
+    close.addEventListener('click', function () { dlg.close(); });
+    box.appendChild(close);
+
+    var head = mk('div', 'game-dialog__head');
+    var lg = assetUrl(g.logo, 'logo');
+    if (lg) {
+      var li = mk('img', 'game-dialog__logo');
+      li.src = lg;
+      li.alt = g.title;
+      head.appendChild(li);
+    }
+    var ht = mk('div');
+    ht.appendChild(mk('p', 'game-card__studio', (lang === 'th' ? 'โดย ' : 'By ') + g.owner));
+    ht.appendChild(mk('h2', 'game-dialog__title', g.title));
+    if (g.updated) ht.appendChild(mk('p', 'game-dialog__meta', (lang === 'th' ? 'อัปเดต ' : 'Updated ') + g.updated));
+    head.appendChild(ht);
+    box.appendChild(head);
+
+    box.appendChild(mk('p', 'game-dialog__desc', g.description || (lang === 'th' ? 'ยังไม่มีรายละเอียด' : 'No description yet.')));
+
+    var urls = g.shots.map(function (p) { return assetUrl(p, 'shot'); }).filter(Boolean);
+    if (urls.length) {
+      var big = mk('img', 'game-dialog__big');
+      big.src = urls[0];
+      big.alt = g.title;
+      var thumbs = mk('div', 'game-dialog__shots');
+      urls.forEach(function (u, i) {
+        var im = mk('img');
+        im.src = u;
+        im.alt = g.title + ' — ' + (i + 1);
+        im.loading = 'lazy';
+        im.addEventListener('click', function () { big.src = u; big.alt = im.alt; });
+        thumbs.appendChild(im);
+      });
+      box.appendChild(big);
+      if (urls.length > 1) box.appendChild(thumbs);
+    }
+
+    var play = mk('a', 'btn btn--primary', lang === 'th' ? 'เล่นเกมนี้' : 'Play now');
+    play.href = PLAY_BASE + 'games/' + encodeURIComponent(g.slug) + '/';
+    play.target = '_blank';
+    play.rel = 'noopener';
+    box.appendChild(play);
+
+    dlg.replaceChildren(box);
+    if (dlg.showModal) dlg.showModal();
+  }
+  (function () {
+    var dlg = document.getElementById('game-dialog');
+    if (dlg) dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  })();
 
   function normalizeRegistry(data) {
     return Object.keys(data || {}).map(function (slug) {

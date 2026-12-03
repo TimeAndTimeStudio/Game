@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>Apps — Time And Time Studio</title>
+  <meta name="description" content="Apps and web games made with Game Center — play instantly in your browser." />
+  <meta name="keywords" content="Time And Time Studio apps, web games, Game Center" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Apps — Time And Time Studio" />
+  <meta property="og:description" content="Apps and web games made with Game Center." />
+  <meta property="og:image" content="assets/og-cover.png" />
+  <meta property="og:url" content="https://timeandtimestudio.com/apps.html" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════
+       NAVIGATION
+  ══════════════════════════════════════════════ -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo" aria-label="Time And Time Studio home">
+        Time <span>&</span> Time<br>Studio
+      </a>
+      <ul class="nav__links" role="list">
+        <li><a href="index.html" data-en="Home" data-th="หน้าหลัก">Home</a></li>
+        <li><a href="games.html" data-en="Games" data-th="เกม">Games</a></li>
+        <li><a href="apps.html" data-en="Apps" data-th="แอป">Apps</a></li>
+        <li>
+          <button class="lang-toggle" aria-label="Switch language">
+            <span class="lang-toggle__label">TH</span>
+          </button>
+        </li>
+      </ul>
+      <button class="nav__burger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="nav__mobile" role="navigation" aria-label="Mobile navigation">
+    <a href="index.html" data-en="Home" data-th="หน้าหลัก">Home</a>
+    <a href="games.html" data-en="Games" data-th="เกม">Games</a>
+    <a href="apps.html" data-en="Apps" data-th="แอป">Apps</a>
+    <button class="lang-toggle" aria-label="Switch language">
+      <span class="lang-toggle__label">TH</span>
+    </button>
+  </div>
+
+  <main id="main-content">
+
+    <!-- ══════════════════════════════════════════
+         PAGE BANNER
+    ══════════════════════════════════════════════ -->
+    <header class="page-banner" role="banner">
+      <div class="container">
+        <p class="page-banner__eyebrow" data-en="Made with Game Center" data-th="สร้างด้วย Game Center">Made with Game Center</p>
+        <h1 class="page-banner__title" data-en="Apps" data-th="แอปที่ทำ">Apps</h1>
+        <p class="page-banner__desc" data-en="Web games and apps uploaded to our Game Center. Open one to read the details, browse screenshots and play right in your browser." data-th="เกมเว็บและแอปที่อัพโหลดเข้า Game Center ของเรา เปิดดูรายละเอียด สกรีนช็อต และเล่นได้ทันทีบนเบราว์เซอร์">
+          Web games and apps uploaded to our Game Center.
+        </p>
+      </div>
+    </header>
+
+    <section class="section" aria-labelledby="apps-heading">
+      <div class="container">
+        <h2 class="sr-only" id="apps-heading">App library</h2>
+        <div class="apps-tools">
+          <input id="apps-q" class="apps-search" type="search" placeholder="Search apps" data-ph-en="Search apps" data-ph-th="ค้นหาแอป ชื่อ รายละเอียด หรือผู้สร้าง" aria-label="Search apps" />
+          <span id="apps-count" class="apps-count"></span>
+        </div>
+        <div class="games-grid" id="apps-container" aria-live="polite"></div>
+        <p id="apps-state" class="apps-state" data-en="Loading apps…" data-th="กำลังโหลดรายการแอป…">Loading apps…</p>
+      </div>
+    </section>
+
+    <dialog id="app-dialog" class="app-dialog" aria-label="App details"></dialog>
+
+  </main>
+
+  <!-- ══════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__inner">
+        <div>
+          <p class="footer__brand-name">Time &amp; Time Studio</p>
+          <p class="footer__tagline" data-en="Indie game studio making<br>handcrafted worlds with heart." data-th="สตูดิโอเกมอินดี้<br>ที่สร้างโลกด้วยหัวใจ">Indie game studio making<br>handcrafted worlds with heart.</p>
+        </div>
+        <div>
+          <p class="footer__heading" data-en="Navigate" data-th="เมนู">Navigate</p>
+          <nav class="footer__links" aria-label="Footer navigation">
+            <a href="index.html" data-en="Home" data-th="หน้าหลัก">Home</a>
+            <a href="games.html" data-en="Games" data-th="เกม">Games</a>
+            <a href="apps.html" data-en="Apps" data-th="แอป">Apps</a>
+            <a href="game-battle-mushroom.html">Battle Mushroom</a>
+          </nav>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copy" data-en="&copy; 2026 <span>Time And Time Studio</span>. All rights reserved." data-th="&copy; 2026 <span>Time And Time Studio</span>. สงวนลิขสิทธิ์">&copy; 2026 <span>Time And Time Studio</span>. All rights reserved.</p>
+        <p class="footer__copy" data-en="Made with care." data-th="สร้างด้วยความใส่ใจ">Made with care.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script src="apps.js"></script>
+</body>
+</html>

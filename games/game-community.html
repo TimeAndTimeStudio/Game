@@ -240,14 +240,6 @@
                   <span class="game-meta-row__label" data-en="Updated" data-th="อัปเดตล่าสุด">Updated</span>
                   <span class="game-meta-row__value" id="gc-updated">-</span>
                 </div>
-                <div class="game-meta-row" role="listitem">
-                  <span class="game-meta-row__label" data-en="Files" data-th="จำนวนไฟล์">Files</span>
-                  <span class="game-meta-row__value" id="gc-files">-</span>
-                </div>
-                <div class="game-meta-row" role="listitem">
-                  <span class="game-meta-row__label" data-en="Size" data-th="ขนาด">Size</span>
-                  <span class="game-meta-row__value" id="gc-size">-</span>
-                </div>
               </div>
               <hr class="game-sidebar__divider" />
 
@@ -374,20 +366,14 @@
         return typeof p === 'string' && re.test(p) ? base + p : null;
       }
 
-      function fmtSize(b) {
-        b = Number(b) || 0;
-        if (b >= 1048576) return (b / 1048576).toFixed(2) + ' MB';
-        if (b >= 1024) return (b / 1024).toFixed(1) + ' KB';
-        return b + ' B';
-      }
-
       function render(slug, g, base) {
         var th = lang() === 'th';
         var title = String(g.title || slug);
         var owner = String(g.owner || '-');
         var shots = (Array.isArray(g.shots) ? g.shots : []).map(function (p) { return asset(base, p, 'shots'); }).filter(Boolean);
         var logo = asset(base, g.logo, 'logos');
-        var banner = shots[0] || logo;
+        var bannerImg = asset(base, g.banner, 'banners');
+        var banner = bannerImg || shots[0] || logo;
 
         document.title = title + ' — Time And Time Studio';
         $('gc-title').textContent = title;
@@ -396,8 +382,6 @@
         $('gc-side-by').textContent = (th ? 'โดย ' : 'by ') + owner;
         $('gc-desc').textContent = g.description || (th ? 'ยังไม่มีรายละเอียด' : 'No description yet.');
         $('gc-updated').textContent = g.updated || '-';
-        $('gc-files').textContent = g.files != null ? String(g.files) : '-';
-        $('gc-size').textContent = g.bytes != null ? fmtSize(g.bytes) : '-';
 
         var bn = $('gc-banner');
         if (banner) { bn.src = banner; bn.alt = title; } else { bn.remove(); }
